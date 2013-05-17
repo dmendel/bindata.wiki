@@ -40,33 +40,34 @@ There are several parameters that are specific to all primitives.
 :   This contains the initial value that the primitive will contain
     after initialization.  This is useful for setting default values.
 
-    ```ruby
-    obj = BinData::String.new(:initial_value => "hello ")
-    obj + "world" #=> "hello world"
+```ruby
+obj = BinData::String.new(:initial_value => "hello ")
+obj + "world" #=> "hello world"
 
-    obj.assign("good-bye " )
-    obj + "world" #=> "good-bye world"
-    ```
+obj.assign("good-bye " )
+obj + "world" #=> "good-bye world"
+```
+
 `:value`
 
 :   The primitive will always contain this value.  Reading or assigning
     will not change the value.  This parameter is used to define
     constants or dependent fields.
 
-    ```ruby
-    pi = BinData::FloatLe.new(:value => Math::PI)
-    pi.assign(3)
-    puts pi #=> 3.14159265358979
+```ruby
+pi = BinData::FloatLe.new(:value => Math::PI)
+pi.assign(3)
+puts pi #=> 3.14159265358979
 
 
-    class IntList < BinData::Record
-      uint8 :len, :value => lambda { data.length }
-      array :data, :type => :uint32be
-    end
+class IntList < BinData::Record
+  uint8 :len, :value => lambda { data.length }
+  array :data, :type => :uint32be
+end
 
-    list = IntList.new([1, 2, 3])
-    list.len #=> 3
-    ```
+list = IntList.new([1, 2, 3])
+list.len #=> 3
+```
 
 `:check_value`
 
@@ -75,15 +76,15 @@ There are several parameters that are specific to all primitives.
     [debugging](#debugging), rather than as a general error detection
     system.
 
-    ```ruby
-    obj = BinData::String.new(:check_value => lambda { /aaa/ =~ value })
-    obj.read("baaa!") #=> "baaa!"
-    obj.read("bbb") #=> raises ValidityError
+```ruby
+obj = BinData::String.new(:check_value => lambda { /aaa/ =~ value })
+obj.read("baaa!") #=> "baaa!"
+obj.read("bbb") #=> raises ValidityError
 
-    obj = BinData::String.new(:check_value => "foo")
-    obj.read("foo") #=> "foo"
-    obj.read("bar") #=> raises ValidityError
-    ```
+obj = BinData::String.new(:check_value => "foo")
+obj.read("foo") #=> "foo"
+obj.read("bar") #=> raises ValidityError
+```
 
 ## Numerics
 
@@ -243,41 +244,41 @@ There are several parameters that are specific to fixed sized strings.
 
 :   The length in bytes to use when reading a value.
 
-    ```ruby
-    obj = BinData::String.new(:read_length => 5)
-    obj.read("abcdefghij")
-    obj #=> "abcde"
-    ```
+```ruby
+obj = BinData::String.new(:read_length => 5)
+obj.read("abcdefghij")
+obj #=> "abcde"
+```
 
 `:length`
 
 :   The fixed length of the string.  If a shorter string is set, it
     will be padded to this length.  Longer strings will be truncated.
 
-    ```ruby
-    obj = BinData::String.new(:length => 6)
-    obj.read("abcdefghij")
-    obj #=> "abcdef"
+```ruby
+obj = BinData::String.new(:length => 6)
+obj.read("abcdefghij")
+obj #=> "abcdef"
 
-    obj = BinData::String.new(:length => 6)
-    obj.assign("abcd")
-    obj #=> "abcd\000\000"
+obj = BinData::String.new(:length => 6)
+obj.assign("abcd")
+obj #=> "abcd\000\000"
 
-    obj = BinData::String.new(:length => 6)
-    obj.assign("abcdefghij")
-    obj #=> "abcdef"
-    ```
+obj = BinData::String.new(:length => 6)
+obj.assign("abcdefghij")
+obj #=> "abcdef"
+```
 
 `:pad_front` or `:pad_left`
 
 :   Boolean, default `false`.  Signifies that the padding occurs at the front
     of the string rather than the end.
 
-    ```ruby
-    obj = BinData::String.new(:length => 6, :pad_front => true)
-    obj.assign("abcd")
-    obj.snapshot #=> "\000\000abcd"
-    ```
+```ruby
+obj = BinData::String.new(:length => 6, :pad_front => true)
+obj.assign("abcd")
+obj.snapshot #=> "\000\000abcd"
+```
 
 `:pad_byte`
 
@@ -285,12 +286,12 @@ There are several parameters that are specific to fixed sized strings.
     set length.  Valid values are `Integers` and `Strings` of one byte.
     Multi byte padding is not supported.
 
-    ```ruby
-    obj = BinData::String.new(:length => 6, :pad_byte => 'A')
-    obj.assign("abcd")
-    obj.snapshot #=> "abcdAA"
-    obj.to_binary_s #=> "abcdAA"
-    ```
+```ruby
+obj = BinData::String.new(:length => 6, :pad_byte => 'A')
+obj.assign("abcd")
+obj.snapshot #=> "abcdAA"
+obj.to_binary_s #=> "abcdAA"
+```
 
 `:trim_padding`
 
@@ -298,12 +299,12 @@ There are several parameters that are specific to fixed sized strings.
     have all pad_bytes trimmed from the end of the string.  The value
     will not be trimmed when writing.
 
-    ```ruby
-    obj = BinData::String.new(:length => 6, :trim_value => true)
-    obj.assign("abcd")
-    obj.snapshot #=> "abcd"
-    obj.to_binary_s #=> "abcd\000\000"
-    ```
+```ruby
+obj = BinData::String.new(:length => 6, :trim_value => true)
+obj.assign("abcd")
+obj.snapshot #=> "abcd"
+obj.to_binary_s #=> "abcd\000\000"
+```
 
 ### Zero Terminated Strings
 
