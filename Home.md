@@ -4,15 +4,15 @@ BinData provides a declarative way to read and write structured binary data.
 
 ## Navigation
 
-* [Installation](Installation)
-* [Overview](Overview)
-* [Records](Records)
-* [Primitive Types](PrimitiveTypes)
-* [Compound Types](CompoundTypes)
-* [Common Operations](CommonOperations)
-* [AdvancedTopics](AdvancedTopics)
-* [FAQ](FAQ)
-* [Alternatives](Alternatives)
+* [Installation](wiki/Installation)
+* [Overview](wiki/Overview)
+* [Records](wiki/Records)
+* [Primitive Types](wiki/PrimitiveTypes)
+* [Compound Types](wiki/CompoundTypes)
+* [Common Operations](wiki/CommonOperations)
+* [AdvancedTopics](wiki/AdvancedTopics)
+* [FAQ](wiki/FAQ)
+* [Alternatives](wiki/Alternatives)
 
 ## What is it for?
 
