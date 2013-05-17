@@ -4,7 +4,6 @@ BinData provides a declarative way to read and write structured binary data.
 
 ## Navigation
 
-* [Introduction](Intro)
 * [Installation](Installation)
 * [Overview](Overview)
 * [Records](Records)
