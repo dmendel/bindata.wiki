@@ -1,11 +1,11 @@
 ### Navigation
 
-* [Prev](Installation)
-    * [Specifying default endian](#specifying-default-endian)
-    * [Dependencies between fields](#dependencies-between-fields)
-    * [Nested records](#nested-records)
-    * [Optional fields](#optional-fields)
-* [Next](Records)
+* [Prev](Overview)
+    * [Specifying default endian](Records#specifying-default-endian)
+    * [Dependencies between fields](Records#dependencies-between-fields)
+    * [Nested records](Records#nested-records)
+    * [Optional fields](Records#optional-fields)
+* [Next](PrimitiveTypes)
 
 -----------------------------------------------------------
 ## Records
