@@ -1,0 +1,228 @@
+### Navigation
+
+* [Prev](Installation)
+    * [Specifying default endian](#specifying-default-endian)
+    * [Dependencies between fields](#dependencies-between-fields)
+    * [Nested records](#nested-records)
+    * [Optional fields](#optional-fields)
+* [Next](Records)
+
+-----------------------------------------------------------
+## Records
+
+The general format of a BinData record declaration is a class containing
+one or more fields.
+
+```ruby
+class MyName < BinData::Record
+  type field_name, :param1 => "foo", :param2 => bar, ...
+  ...
+end
+```
+
+`type`
+:   is the name of a supplied type (e.g. `uint32be`, `string`, `array`)
+    or a user defined type.  For user defined types, the class name is
+    converted from `CamelCase` to lowercased `underscore_style`.
+
+`field_name`
+:   is the name by which you can access the field.  Use a `Symbol` for
+    the name.  If the name is omitted, then this particular field
+    is anonymous.  An anonymous field is still read and written, but
+    will not appear in `#snapshot`.
+
+Each field may have optional *parameters* for how to process the data.
+The parameters are passed as a `Hash` with `Symbols` for keys.
+Parameters are designed to be lazily evaluated, possibly multiple times.
+This means that any parameter value must not have side effects.
+
+Here are some examples of legal values for parameters.
+
+*   `:param => 5`
+*   `:param => lambda { foo + 2 }`
+*   `:param => :bar`
+
+The simplest case is when the value is a literal value, such as `5`.
+
+If the value is not a literal, it is expected to be a lambda.  The
+lambda will be evaluated in the context of the parent.  In this case
+the parent is an instance of `MyName`.
+
+If the value is a symbol, it is taken as syntactic sugar for a lambda
+containing the value of the symbol.
+e.g `:param => :bar` is `:param => lambda { bar }`
+
+## Specifying default endian
+
+The endianess of numeric types must be explicitly defined so that the
+code produced is independent of architecture.  However, explicitly
+specifying the endian for each numeric field can result in a bloated
+declaration that is difficult to read.
+
+```ruby
+class A < BinData::Record
+  int16be  :a
+  int32be  :b
+  int16le  :c  # <-- Note little endian!
+  int32be  :d
+  float_be :e
+  array    :f, :type => :uint32be
+end
+```
+
+The `endian` keyword can be used to set the default endian.  This makes
+the declaration easier to read.  Any numeric field that doesn't use the
+default endian can explicitly override it.
+
+```ruby
+class A < BinData::Record
+  endian :big
+
+  int16   :a
+  int32   :b
+  int16le :c   # <-- Note how this little endian now stands out
+  int32   :d
+  float   :e
+  array   :f, :type => :uint32
+end
+```
+
+The increase in clarity can be seen with the above example.  The
+`endian` keyword will cascade to nested types, as illustrated with the
+array in the above example.
+
+## Dependencies between fields
+
+A common occurence in binary file formats is one field depending upon
+the value of another.  e.g. A string preceded by its length.
+
+As an example, let's assume a Pascal style string where the byte
+preceding the string contains the string's length.
+
+```ruby
+# reading
+io = File.open(...)
+len = io.getc
+str = io.read(len)
+puts "string is " + str
+
+# writing
+io = File.open(...)
+str = "this is a string"
+io.putc(str.length)
+io.write(str)
+```
+
+Here's how we'd implement the same example with BinData.
+
+```ruby
+class PascalString < BinData::Record
+  uint8  :len,  :value => lambda { data.length }
+  string :data, :read_length => :len
+end
+
+# reading
+io = File.open(...)
+ps = PascalString.new
+ps.read(io)
+puts "string is " + ps.data
+
+# writing
+io = File.open(...)
+ps = PascalString.new
+ps.data = "this is a string"
+ps.write(io)
+```
+
+This syntax needs explaining.  Let's simplify by examining reading and
+writing separately.
+
+```ruby
+class PascalStringReader < BinData::Record
+  uint8  :len
+  string :data, :read_length => :len
+end
+```
+
+This states that when reading the string, the initial length of the
+string (and hence the number of bytes to read) is determined by the
+value of the `len` field.
+
+Note that `:read_length => :len` is syntactic sugar for
+`:read_length => lambda { len }`, as described previously.
+
+```ruby
+class PascalStringWriter < BinData::Record
+  uint8  :len, :value => lambda { data.length }
+  string :data
+end
+```
+
+This states that the value of `len` is always equal to the length of
+`data`.  `len` may not be manually modified.
+
+Combining these two definitions gives the definition for `PascalString`
+as previously defined.
+
+It is important to note with dependencies, that a field can only depend
+on one before it.  You can't have a string which has the characters
+first and the length afterwards.
+
+## Nested Records
+
+BinData supports anonymous nested records.  The `struct` keyword declares
+a nested structure that can be used to imply a grouping of related data.
+
+```ruby
+class LabeledCoord < BinData::Record
+  string :label, :length => 20
+
+  struct :coord do
+    endian :little
+    double :x
+    double :z
+    double :y
+  end
+end
+
+pos = LabeledCoord.new(:label => "red leader")
+pos.coord.assign(:x => 2.0, :y => 0, :z => -1.57)
+```
+
+This nested structure can be put in its own class and reused.
+The above example can also be declared as:
+
+```ruby
+class Coord < BinData::Record
+  endian :little
+  double :x
+  double :z
+  double :y
+end
+
+class LabeledCoord < BinData::Record
+  string :label, :length => 20
+  coord  :coord
+end
+```
+
+## Optional fields
+
+A record may contain optional fields.  The optional state of a field is
+decided by the `:onlyif` parameter.  If the value of this parameter is
+`false`, then the field will be as if it didn't exist in the record.
+
+```ruby
+class RecordWithOptionalField < BinData::Record
+  ...
+  uint8  :comment_flag
+  string :comment, :length => 20, :onlyif => :has_comment?
+
+  def has_comment?
+    comment_flag.nonzero?
+  end
+end
+```
+
+In the above example, the `comment` field is only included in the record
+if the value of the `comment_flag` field is non zero.
