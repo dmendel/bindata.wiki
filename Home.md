@@ -2,11 +2,6 @@
 
 BinData provides a declarative way to read and write structured binary data.
 
-## Wiki under construction
-
-I'm currently converting the manual into wiki format.  Until it's complete, you can view the original at
-http://bindata.rubyforge.org/manual.html
-
 ## Navigation
 
 * [Installation](wiki/Installation)
