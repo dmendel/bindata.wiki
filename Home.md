@@ -50,8 +50,6 @@ manipulating.
 It supports all the common datatypes that are found in structured binary
 data. Support for dependent and variable length fields is built in. 
 
-Last updated: 2013-05-17
-
 ## License
 
 BinData is released under the same license as Ruby.
