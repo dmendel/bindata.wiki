@@ -35,10 +35,10 @@ fl * int16 #=> 2557.90320057996
 
 There are several parameters that are specific to all primitives.
 
-`:initial_value`
+#### `:initial_value`
 
-:   This contains the initial value that the primitive will contain
-    after initialization.  This is useful for setting default values.
+This contains the initial value that the primitive will contain
+after initialization.  This is useful for setting default values.
 
 ```ruby
 obj = BinData::String.new(:initial_value => "hello ")
@@ -48,11 +48,11 @@ obj.assign("good-bye " )
 obj + "world" #=> "good-bye world"
 ```
 
-`:value`
+#### `:value`
 
-:   The primitive will always contain this value.  Reading or assigning
-    will not change the value.  This parameter is used to define
-    constants or dependent fields.
+The primitive will always contain this value.  Reading or assigning
+will not change the value.  This parameter is used to define
+constants or dependent fields.
 
 ```ruby
 pi = BinData::FloatLe.new(:value => Math::PI)
@@ -69,10 +69,10 @@ list = IntList.new([1, 2, 3])
 list.len #=> 3
 ```
 
-`:assert`
+#### `:assert`
 
-:   When reading or assigning, will raise a `ValidityError` if the value read does
-    not match the value of this parameter.
+When reading or assigning, will raise a `ValidityError` if the value read does
+not match the value of this parameter.
 
 ```ruby
 obj = BinData::String.new(:assert => lambda { /aaa/ =~ value })
@@ -84,11 +84,11 @@ obj.read("foo") #=> "foo"
 obj.assign("bar") #=> raises ValidityError
 ```
 
-`:asserted_value`
+#### `:asserted_value`
 
-:   A combination of `:assert` and `:value`.  Used as a shortcut when
-    both `:assert` and `:value` have the same values.  The following
-    are equivalent.
+A combination of `:assert` and `:value`.  Used as a shortcut when
+both `:assert` and `:value` have the same values.  The following
+are equivalent.
 
 ```ruby
 obj = BinData::Uint32Be.new(:assert => 42, :value => 42)
@@ -177,17 +177,17 @@ Data is stored as: AAAABBBB BBBBCCCC
 BinData supports 32 and 64 bit floating point numbers, in both big and
 little endian format.  These types are:
 
-`float_le`
-:   single precision 32 bit little endian float
+#### `float_le`
+single precision 32 bit little endian float
 
-`float_be`
-:   single precision 32 bit big endian float
+#### `float_be`
+single precision 32 bit big endian float
 
-`double_le`
-:   double precision 64 bit little endian float
+#### `double_le`
+double precision 64 bit little endian float
 
-`double_be`
-:   double precision 64 bit big endian float
+#### `double_be`
+double precision 64 bit big endian float
 
 The `_be` | `_le` suffix may be omitted if the `endian` keyword is in use.
 
@@ -235,7 +235,7 @@ Three of the fields have parameters.
 
 BinData supports two types of strings - fixed size and zero terminated.
 Strings are treated internally as a sequence of 8bit bytes.  This is the
-same as strings in Ruby 1.8.  BinData fully supports Ruby 1.9 string
+same as strings in Ruby 1.8.  BinData fully supports Ruby 1.9/2.0 string
 encodings.  See this [FAQ
 entry](#im_using_ruby_19_how_do_i_use_string_encodings_with_bindata) for
 details.
@@ -249,9 +249,9 @@ value.
 
 There are several parameters that are specific to fixed sized strings.
 
-`:read_length`
+#### `:read_length`
 
-:   The length in bytes to use when reading a value.
+The length in bytes to use when reading a value.
 
 ```ruby
 obj = BinData::String.new(:read_length => 5)
@@ -259,10 +259,10 @@ obj.read("abcdefghij")
 obj #=> "abcde"
 ```
 
-`:length`
+#### `:length`
 
-:   The fixed length of the string.  If a shorter string is set, it
-    will be padded to this length.  Longer strings will be truncated.
+The fixed length of the string.  If a shorter string is set, it
+will be padded to this length.  Longer strings will be truncated.
 
 ```ruby
 obj = BinData::String.new(:length => 6)
@@ -278,10 +278,10 @@ obj.assign("abcdefghij")
 obj #=> "abcdef"
 ```
 
-`:pad_front` or `:pad_left`
+#### `:pad_front` or `:pad_left`
 
-:   Boolean, default `false`.  Signifies that the padding occurs at the front
-    of the string rather than the end.
+Boolean, default `false`.  Signifies that the padding occurs at the front
+of the string rather than the end.
 
 ```ruby
 obj = BinData::String.new(:length => 6, :pad_front => true)
@@ -289,11 +289,11 @@ obj.assign("abcd")
 obj.snapshot #=> "\\000\\000abcd"
 ```
 
-`:pad_byte`
+#### `:pad_byte`
 
-:   Defaults to `"\\0"`.  The character to use when padding a string to a
-    set length.  Valid values are `Integers` and `Strings` of one byte.
-    Multi byte padding is not supported.
+Defaults to `"\\0"`.  The character to use when padding a string to a
+set length.  Valid values are `Integers` and `Strings` of one byte.
+Multi byte padding is not supported.
 
 ```ruby
 obj = BinData::String.new(:length => 6, :pad_byte => 'A')
@@ -302,14 +302,14 @@ obj.snapshot #=> "abcdAA"
 obj.to_binary_s #=> "abcdAA"
 ```
 
-`:trim_padding`
+#### `:trim_padding`
 
-:   Boolean, default `false`.  If set, the value of this string will
-    have all pad_bytes trimmed from the end of the string.  The value
-    will not be trimmed when writing.
+Boolean, default `false`.  If set, the value of this string will
+have all pad_bytes trimmed from the end of the string.  The value
+will not be trimmed when writing.
 
 ```ruby
-obj = BinData::String.new(:length => 6, :trim_value => true)
+obj = BinData::String.new(:length => 6, :trim_padding => true)
 obj.assign("abcd")
 obj.snapshot #=> "abcd"
 obj.to_binary_s #=> "abcd\\000\\000"
@@ -317,7 +317,7 @@ obj.to_binary_s #=> "abcd\\000\\000"
 
 ### Zero Terminated Strings
 
-These strings are modelled on the C style of string - a sequence of
+These strings are modeled on the C style of string - a sequence of
 bytes terminated by a null (`"\\0"`) byte.
 
 ```ruby
@@ -431,19 +431,19 @@ Sometimes a user defined primitive type can not easily be declaratively
 defined.  In this case you should inherit from `BinData::BasePrimitive`
 and implement the following three methods:
 
-`def value_to_binary_string(value)`
+#### `#value_to_binary_string(value)`
 
-:   Takes a ruby value (`String`, `Numeric` etc) and converts it to
-    the appropriate binary string representation.
+Takes a ruby value (`String`, `Numeric` etc) and converts it to
+the appropriate binary string representation.
 
-`def read_and_return_value(io)`
+#### `#read_and_return_value(io)`
 
-:   Reads a number of bytes from `io` and returns a ruby object that
-    represents these bytes.
+Reads a number of bytes from `io` and returns a ruby object that
+represents these bytes.
 
-`def sensible_default()`
+#### `#sensible_default()`
 
-:   The ruby value that a clear object should return.
+The ruby value that a clear object should return.
 
 If you wish to access parameters from inside these methods, you can
 use `eval_parameter(key)`.
