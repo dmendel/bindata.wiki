@@ -1,3 +1,9 @@
+### Navigation
+
+* [Table of Contents](.)
+* [Next](Overview)
+
+-----------------------------------------------------------
 You can install BinData via rubygems.
 
     gem install bindata
