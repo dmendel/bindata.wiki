@@ -2,7 +2,7 @@
 
 * [Prev](CommonOperations)
     * [Debugging](AdvancedTopics#debugging)
-    * [Parameterizing Types](AdvancedTopics#parameterizing-types)
+    * [Parameterizing Types](AdvancedTopics#parameterizing-user-defined-types)
     * [Extending existing Types](AdvancedTopics#extending-existing-types)
     * [Dynamically creating Types](AdvancedTopics#dynamically-creating-types)
     * [Skipping over unused data](AdvancedTopics#skipping-over-unused-data)
