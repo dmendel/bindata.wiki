@@ -1,6 +1,9 @@
 ### Navigation
 
 * [Prev](Records)
+    * [Numerics](PrimitiveTypes#numerics)
+    * [Strings](PrimitiveTypes#strings)
+    * [User-defined Primitive Types](PrimitiveTypes#user-defined-primitive-types)
 * [Next](CompoundTypes)
 
 -----------------------------------------------------------
