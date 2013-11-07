@@ -1,7 +1,7 @@
 ### Navigation
 
 * [Prev](AdvancedTopics)
-    * [Using string encodings](FAQ#im-using-ruby-19--how-do-i-use-string-encodings-with-bindata)
+    * [I'm using Ruby 1.9. How do I use string encodings with BinData?](FAQ#im-using-ruby-19--how-do-i-use-string-encodings-with-bindata)
     * [How do I speed up initialization?](FAQ#how-do-i-speed-up-initialization)
     * [How do I model this complex nested format?](FAQ#how-do-i-model-this-complex-nested-format)
 * [Next](Alternatives)
