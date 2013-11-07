@@ -7,7 +7,7 @@
 
 ---------------------------------------------------------------------------
 Compound types contain more that a single value.  These types are
-Records, Arrays and Choices.
+[Records](Records), [Arrays](CompoundTypes#arrays) and [Choices](CompoundTypes#choices).
 
 ## Arrays
 
