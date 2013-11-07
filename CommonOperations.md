@@ -1,0 +1,159 @@
+### Navigation
+
+* [Prev](CompoundTypes)
+    * [Reading and writing](CommonOperations#reading-and-writing)
+    * [Manipulating](CommonOperations#manipulating)
+    * [Inspecting](CommonOperations#inspecting)
+* [Next](AdvancedTopics)
+
+---------------------------------------------------------------------------
+
+# Common Operations
+
+There are operations common to all BinData types, including user defined
+ones.  These are summarised here.
+
+## Reading and writing
+
+#### `::read(io)`
+
+Creates a BinData object and reads its value from the given string
+or `IO`.  The newly created object is returned.
+
+```ruby
+obj = BinData::Int8.read("\\xff")
+obj.snapshot #=> -1
+```
+
+#### `#read(io)`
+
+Reads and assigns binary data read from `io`.
+
+```ruby
+  obj = BinData::Stringz.new
+  obj.read("string 1\\0string 2\\0")
+  obj #=> "string 1"
+```
+
+#### `#write(io)`
+
+Writes the binary data representation of the object to `io`.
+
+```ruby
+File.open("...", "wb") do |io|
+  obj = BinData::Uint64be.new(568290145640170)
+  obj.write(io)
+end
+```
+
+#### `#to_binary_s`
+
+Returns the binary data representation of this object as a string.
+
+```ruby
+obj = BinData::Uint16be.new(4660)
+obj.to_binary_s #=> "\\022\\064"
+```
+
+## Manipulating
+
+#### `#assign(value)`
+
+Assigns the given value to this object.  `value` can be of the same
+format as produced by `#snapshot`, or it can be a compatible data
+object.
+
+```ruby
+arr = BinData::Array.new(:type => :uint8)
+arr.assign([1, 2, 3, 4])
+arr.snapshot #=> [1, 2, 3, 4]
+```
+
+#### `#clear`
+
+Resets this object to its initial state.
+
+```ruby
+obj = BinData::Int32be.new(:initial_value => 42)
+obj.assign(50)
+obj.clear
+obj #=> 42
+```
+
+#### `#clear?`
+
+Returns whether this object is in its initial state.
+
+```ruby
+arr = BinData::Array.new(:type => :uint16be, :initial_length => 5)
+arr[3] = 42
+arr.clear? #=> false
+
+arr[3].clear
+arr.clear? #=> true
+```
+
+## Inspecting
+
+#### `#num_bytes`
+
+Returns the number of bytes required for the binary data
+representation of this object.
+
+```ruby
+arr = BinData::Array.new(:type => :uint16be, :initial_length => 5)
+arr[0].num_bytes #=> 2
+arr.num_bytes #=> 10
+```
+
+#### `#snapshot`
+
+Returns the value of this object as primitive Ruby objects
+(numerics, strings, arrays and hashs).  The output of `#snapshot`
+may be useful for serialization or as a reduced memory usage
+representation.
+
+```ruby
+obj = BinData::Uint8.new(2)
+obj.class #=> BinData::Uint8
+obj + 3 #=> 5
+
+obj.snapshot #=> 2
+obj.snapshot.class #=> Fixnum
+```
+
+#### `#offset`
+
+Returns the offset of this object with respect to the most distant
+ancestor structure it is contained within.  This is most likely to
+be used with arrays and records.
+
+```ruby
+class Tuple < BinData::Record
+  int8 :a
+  int8 :b
+end
+
+arr = BinData::Array.new(:type => :tuple, :initial_length => 3)
+arr[2].b.offset #=> 5
+```
+
+#### `#rel_offset`
+
+Returns the offset of this object with respect to the parent
+structure it is contained within.  Compare this to `#offset`.
+
+```ruby
+class Tuple < BinData::Record
+  int8 :a
+  int8 :b
+end
+
+arr = BinData::Array.new(:type => :tuple, :initial_length => 3)
+arr[2].b.rel_offset #=> 1
+```
+
+#### `#inspect`
+
+Returns a human readable representation of this object.  This is a
+shortcut to `#snapshot.inspect`.
