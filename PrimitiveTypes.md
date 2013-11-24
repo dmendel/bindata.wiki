@@ -28,9 +28,9 @@ Examples of individual usage:
 
 ```ruby
 int16 = BinData::Int16be.new(941)
-int16.to_binary_s #=> "\\003\\255"
+int16.to_binary_s #=> "\003\255"
 
-fl = BinData::FloatBe.read("\\100\\055\\370\\124") #=> 2.71828174591064
+fl = BinData::FloatBe.read("\100\055\370\124") #=> 2.71828174591064
 fl.num_bytes #=> 4
 
 fl * int16 #=> 2557.90320057996
@@ -274,7 +274,7 @@ obj #=> "abcdef"
 
 obj = BinData::String.new(:length => 6)
 obj.assign("abcd")
-obj #=> "abcd\\000\\000"
+obj #=> "abcd\000\000"
 
 obj = BinData::String.new(:length => 6)
 obj.assign("abcdefghij")
@@ -289,12 +289,12 @@ of the string rather than the end.
 ```ruby
 obj = BinData::String.new(:length => 6, :pad_front => true)
 obj.assign("abcd")
-obj.snapshot #=> "\\000\\000abcd"
+obj.snapshot #=> "\000\000abcd"
 ```
 
 #### `:pad_byte`
 
-Defaults to `"\\0"`.  The character to use when padding a string to a
+Defaults to `"\0"`.  The character to use when padding a string to a
 set length.  Valid values are `Integers` and `Strings` of one byte.
 Multi byte padding is not supported.
 
@@ -315,20 +315,20 @@ will not be trimmed when writing.
 obj = BinData::String.new(:length => 6, :trim_padding => true)
 obj.assign("abcd")
 obj.snapshot #=> "abcd"
-obj.to_binary_s #=> "abcd\\000\\000"
+obj.to_binary_s #=> "abcd\000\000"
 ```
 
 ### Zero Terminated Strings
 
 These strings are modeled on the C style of string - a sequence of
-bytes terminated by a null (`"\\0"`) byte.
+bytes terminated by a null (`"\0"`) byte.
 
 ```ruby
 obj = BinData::Stringz.new
-obj.read("abcd\\000efgh")
+obj.read("abcd\000efgh")
 obj #=> "abcd"
 obj.num_bytes #=> 5
-obj.to_binary_s #=> "abcd\\000"
+obj.to_binary_s #=> "abcd\000"
 ```
 
 ## User Defined Primitive Types
@@ -357,7 +357,7 @@ end
 
 f = Favourites.new
 f.os = "freebsd"
-f.to_binary_s #=> "\\004ruby\\007freebsd"
+f.to_binary_s #=> "\004ruby\007freebsd"
 ```
 
 We create this type of custom string by inheriting from
@@ -413,9 +413,9 @@ end
 b = LispBool.new
 
 b.assign(:t)
-b.to_binary_s #=> "\\001"
+b.to_binary_s #=> "\001"
 
-b.read("\\xff")
+b.read("\xff")
 b.snapshot #=> nil
 ```
 
