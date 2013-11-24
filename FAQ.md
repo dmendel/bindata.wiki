@@ -22,9 +22,9 @@ class UTF8String < BinData::String
   end
 end
 
-str = UTF8String.new("\\xC3\\x85\\xC3\\x84\\xC3\\x96")
+str = UTF8String.new("\xC3\x85\xC3\x84\xC3\x96")
 str #=> "ÅÄÖ"
-str.to_binary_s #=> "\\xC3\\x85\\xC3\\x84\\xC3\\x96"
+str.to_binary_s #=> "\xC3\x85\xC3\x84\xC3\x96"
 ```
 
 ## How do I speed up initialization?
