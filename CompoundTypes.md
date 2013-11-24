@@ -98,7 +98,7 @@ The array may grow as elements are inserted.
 
 ```ruby
 obj = BinData::Array.new(:type => :int8, :initial_length => 4)
-obj.read("\\002\\003\\004\\005\\006\\007")
+obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3, 4, 5]
 ```
 
@@ -114,21 +114,21 @@ data from the stream as possible.
 ```ruby
 obj = BinData::Array.new(:type => :int8,
                          :read_until => lambda { index == 1 })
-obj.read("\\002\\003\\004\\005\\006\\007")
+obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3]
 
 obj = BinData::Array.new(:type => :int8,
                          :read_until => lambda { element >= 3.5 })
-obj.read("\\002\\003\\004\\005\\006\\007")
+obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3, 4]
 
 obj = BinData::Array.new(:type => :int8,
         :read_until => lambda { array[index] + array[index - 1] == 9 })
-obj.read("\\002\\003\\004\\005\\006\\007")
+obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3, 4, 5]
 
 obj = BinData::Array.new(:type => :int8, :read_until => :eof)
-obj.read("\\002\\003\\004\\005\\006\\007")
+obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3, 4, 5, 6, 7]
 ```
 
@@ -246,10 +246,10 @@ end
 obj = MyNumber.new
 obj.is_big_endian = 1
 obj.data = 5
-obj.to_binary_s #=> "\\001\\000\\000\\000\\005"
+obj.to_binary_s #=> "\001\000\000\000\005"
 
 obj.is_big_endian = 0
-obj.to_binary_s #=> "\\000\\005\\000\\000\\000"
+obj.to_binary_s #=> "\000\005\000\000\000"
 ```
 
 ### Default selection
