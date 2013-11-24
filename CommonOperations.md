@@ -21,7 +21,7 @@ Creates a BinData object and reads its value from the given string
 or `IO`.  The newly created object is returned.
 
 ```ruby
-obj = BinData::Int8.read("\\xff")
+obj = BinData::Int8.read("\xff")
 obj.snapshot #=> -1
 ```
 
@@ -31,7 +31,7 @@ Reads and assigns binary data read from `io`.
 
 ```ruby
   obj = BinData::Stringz.new
-  obj.read("string 1\\0string 2\\0")
+  obj.read("string 1\0string 2\0")
   obj #=> "string 1"
 ```
 
@@ -52,7 +52,7 @@ Returns the binary data representation of this object as a string.
 
 ```ruby
 obj = BinData::Uint16be.new(4660)
-obj.to_binary_s #=> "\\022\\064"
+obj.to_binary_s #=> "\022\064"
 ```
 
 ## Manipulating
