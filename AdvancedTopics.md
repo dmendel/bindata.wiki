@@ -31,7 +31,7 @@ class A < BinData::Record
 end
 
 BinData::trace_reading do
-  A.read("\\373\\225\\220")
+  A.read("\373\225\220")
 end
 ```
 
@@ -300,8 +300,8 @@ class PackedRecord < BinData::Record
   bit3     :e
 end
 
-obj = PackedRecord.read("\\xff" * 10)
-obj.to_binary_s #=> "\\360\\377\\377\\200\\377\\377\\340"
+obj = PackedRecord.read("\xff" * 10)
+obj.to_binary_s #=> "\360\377\377\200\377\377\340"
 ```
 
 The above declaration does not work as expected because BinData's
@@ -325,6 +325,6 @@ class PackedRecord < BinData::Record
   bit3        :e
 end
 
-obj = PackedRecord.read("\\xff" * 10)
-obj.to_binary_s #=> "\\377\\377\\377\\377\\377"
+obj = PackedRecord.read("\xff" * 10)
+obj.to_binary_s #=> "\377\377\377\377\377"
 ```
