@@ -1,6 +1,11 @@
 # BinData - Parsing Binary Data in Ruby
 
-BinData provides a declarative way to read and write structured binary data.
+BinData provides a _declarative_ way to read and write structured binary data.
+
+This means the programmer specifies *what* the format of the binary
+data is, and BinData works out *how* to read and write data in this
+format.  It is an easier (and more readable) alternative to
+ruby's `#pack` and `#unpack` methods.
 
 ## Navigation
 
