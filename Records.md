@@ -27,7 +27,7 @@ end
 
 `field_name`
 :   is the name by which you can access the field.  Use a `Symbol` for
-    the name.  If the name is omitted, then this particular field
+    the name.  If the name is omitted then this particular field
     is anonymous.  An anonymous field is still read and written, but
     will not appear in `#snapshot`.
 
@@ -50,7 +50,7 @@ the parent is an instance of `MyName`.
 
 If the value is a symbol, it is taken as syntactic sugar for a lambda
 containing the value of the symbol.
-e.g `:param => :bar` is `:param => lambda { bar }`
+e.g `:param => :bar` is equivalent to `:param => lambda { bar }`
 
 ## Specifying default endian
 
