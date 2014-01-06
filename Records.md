@@ -5,6 +5,7 @@
     * [Dependencies between fields](Records#dependencies-between-fields)
     * [Nested records](Records#nested-records)
     * [Optional fields](Records#optional-fields)
+    * [Virtual fields](Records#virtual-fields)
 * [Next](PrimitiveTypes)
 
 -----------------------------------------------------------
@@ -250,3 +251,32 @@ end
 
 In the above example, the `comment` field is only included in the record
 if the value of the `comment_flag` field is non zero.
+
+## Virtual fields
+
+Occasionally you need to perform some `assert` checks on multiple related fields. Virtual fields allow you to do this.
+
+```ruby
+class UnitCoord < BinData::Record
+  endian :little
+  double :x
+  double :y
+  virtual :assert => lambda { (x**2 + y**2 - 1.0).abs < 0.000001 }
+end
+```
+
+The above example describes a cartesian coordinate that is normalised to a magnitude of 1. The `assert` will be performed after reading in both `x` and `y`.
+
+An `#assert!` method is provided that can be called manually.
+
+```ruby
+class UnitCoord < BinData::Record
+  endian :little
+  double :x
+  double :y
+  virtual :valid, :assert => lambda { (x**2 + y**2 - 1.0).abs < 0.000001 }
+end
+
+coord = UnitCoord.new(:x => 0.3, :y => 0.2)
+coord.valid.assert! #=> BinData::ValidityError: assertion failed for obj.valid
+```
