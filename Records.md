@@ -254,7 +254,8 @@ if the value of the `comment_flag` field is non zero.
 
 ## Virtual fields
 
-Occasionally you need to perform some `assert` checks on multiple related fields. Virtual fields allow you to do this.
+Occasionally you need to perform some `assert` checks on multiple related
+fields. Virtual fields allow you to do this.
 
 ```ruby
 class UnitCoord < BinData::Record
@@ -265,7 +266,9 @@ class UnitCoord < BinData::Record
 end
 ```
 
-The above example describes a cartesian coordinate that is normalised to a magnitude of 1. The `assert` will be performed after reading in both `x` and `y`.
+The above example describes a cartesian coordinate that is normalised to a
+magnitude of 1. The `assert` will be performed after reading in both `x` and
+`y`.
 
 An `#assert!` method is provided that can be called manually.
 
@@ -278,5 +281,5 @@ class UnitCoord < BinData::Record
 end
 
 coord = UnitCoord.new(:x => 0.3, :y => 0.2)
-coord.valid.assert! #=> BinData::ValidityError: assertion failed for obj.valid
+coord.valid.assert! #=> raises BinData::ValidityError: assertion failed for obj.valid
 ```
