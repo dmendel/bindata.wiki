@@ -2,6 +2,7 @@
 
 * [Prev](CommonOperations)
     * [Debugging](AdvancedTopics#debugging)
+    * [Buffers](AdvancedTopics#buffers)
     * [Parameterizing Types](AdvancedTopics#parameterizing-user-defined-types)
     * [Extending existing Types](AdvancedTopics#extending-existing-types)
     * [Dynamically creating Types](AdvancedTopics#dynamically-creating-types)
@@ -84,6 +85,52 @@ end
 obj = Testing.read(("a" * 10) + ("b" * 10) + ("c" * 10))
 obj.snapshot #=> {"c"=>"cccccccccc"}
 obj.to_binary_s #=> "aaaaaaaaaabbbbbbbbbbcccccccccc"
+```
+
+## Buffers
+
+A buffer is a block of bytes of fixed size. Buffers are useful when you don't wish to manually calculate padding or if you know the size of the data but not the exact contents.
+
+Here we have a collection of various fields that are contained within a 100 byte block. The fields don't total 100 bytes so we need to add padding.
+
+```ruby
+class MyRecord < BinData::Record
+  endian :little
+
+  struct :one_hundred_bytes
+    uint8  :a
+    string :b, :length => 10
+    uint16 :c
+    ...
+    string :padding, :length => lambda { 100 - padding.offset + one_hundred_bytes.offset }
+  end
+end
+```
+
+Using a buffer removes the need to calculate this padding.
+
+```ruby
+class MyRecord < BinData::Record
+  endian :little
+
+  buffer :one_hundred_bytes, :length => 100
+    uint8  :a
+    string :b, :length => 10
+    uint16 :c
+    ...
+  end
+end
+```
+
+A buffer is also useful when there is an array defined by number of bytes rather than number of elements.
+
+```ruby
+class StringTable < BinData::Record
+  uint16le :table_size_in_bytes
+  buffer :strings, :length => :table_size_in_bytes do
+    array :type => :stringz, :read_until => :eof
+  end
+end
 ```
 
 ## Parameterizing User Defined Types
