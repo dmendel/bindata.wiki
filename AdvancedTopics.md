@@ -89,9 +89,12 @@ obj.to_binary_s #=> "aaaaaaaaaabbbbbbbbbbcccccccccc"
 
 ## Buffers
 
-A buffer is a block of bytes of fixed size. Buffers are useful when you don't wish to manually calculate padding or if you know the size of the data but not the exact contents.
+A buffer is a block of bytes of fixed size. Buffers are useful when you don't
+wish to manually calculate padding or if you know the size of the data but not
+the exact contents.
 
-Here we have a collection of various fields that are contained within a 100 byte block. The fields don't total 100 bytes so we need to add padding.
+Here we have a collection of various fields that are contained within a 100
+byte block. The fields don't total 100 bytes so we need to add padding.
 
 ```ruby
 class MyRecord < BinData::Record
@@ -122,7 +125,8 @@ class MyRecord < BinData::Record
 end
 ```
 
-A buffer is also useful when there is an array defined by number of bytes rather than number of elements.
+A buffer is also useful when there is an array defined by number of bytes
+rather than number of elements.
 
 ```ruby
 class StringTable < BinData::Record
