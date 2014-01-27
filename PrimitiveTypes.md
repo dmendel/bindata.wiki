@@ -126,11 +126,11 @@ The `be` | `le` suffix may be omitted if the `endian` keyword is in use.
 
 ### Bit based integers
 
-These unsigned integers are used to define bitfields in records.
-Bitfields are big endian by default but little endian may be specified
-explicitly.  Little endian bitfields are rare, but do occur in older
-file formats (e.g.  The file allocation table for FAT12 filesystems is
-stored as an array of 12bit little endian integers).
+These integers are used to define bitfields in records.  Bitfields are
+by default unsigned and big endian but signed and little endian may be specified
+explicitly.  Little endian bitfields are rare, but do occur in older file
+formats (e.g.  The file allocation table for FAT12 filesystems is stored as an
+array of 12bit little endian integers).
 
 An array of bit based integers will be packed according to their endian.
 
@@ -145,8 +145,14 @@ Examples of bit based integers are:
 `bit4_le`
 :   4 bit little endian integer
 
+`sbit4_le`
+:   4 bit signed little endian integer
+
 `bit32`
 :   32 bit big endian integer
+
+`sbit32`
+:   32 bit signed big endian integer
 
 The difference between byte and bit base integers of the same number of
 bits (e.g. `uint8` vs `bit8`) is one of alignment.
