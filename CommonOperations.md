@@ -1,9 +1,9 @@
 ### Navigation
 
 * [Prev](CompoundTypes)
-    * [Reading and writing](CommonOperations#reading-and-writing)
-    * [Manipulating](CommonOperations#manipulating)
-    * [Inspecting](CommonOperations#inspecting)
+    * [Reading and writing](#wiki-reading-and-writing)
+    * [Manipulating](#wiki-manipulating)
+    * [Inspecting](#wiki-inspecting)
 * [Next](AdvancedTopics)
 
 ---------------------------------------------------------------------------

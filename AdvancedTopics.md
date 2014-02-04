@@ -1,14 +1,14 @@
 ### Navigation
 
 * [Prev](CommonOperations)
-    * [Debugging](AdvancedTopics#debugging)
-    * [Buffers](AdvancedTopics#buffers)
-    * [Parameterizing Types](AdvancedTopics#parameterizing-user-defined-types)
-    * [Extending existing Types](AdvancedTopics#extending-existing-types)
-    * [Dynamically creating Types](AdvancedTopics#dynamically-creating-types)
-    * [Skipping over unused data](AdvancedTopics#skipping-over-unused-data)
-    * [Determining stream length](AdvancedTopics#determining-stream-length)
-    * [Advanced Bitfields](AdvancedTopics#advanced-bitfields)
+    * [Debugging](#wiki-debugging)
+    * [Buffers](#wiki-buffers)
+    * [Parameterizing Types](#wiki-parameterizing-user-defined-types)
+    * [Extending existing Types](#wiki-extending-existing-types)
+    * [Dynamically creating Types](#wiki-dynamically-creating-types)
+    * [Skipping over unused data](#wiki-skipping-over-unused-data)
+    * [Determining stream length](#wiki-determining-stream-length)
+    * [Advanced Bitfields](#wiki-advanced-bitfields)
 * [Next](FAQ)
 
 ---------------------------------------------------------------------------

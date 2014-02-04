@@ -1,9 +1,9 @@
 ### Navigation
 
 * [Prev](Records)
-    * [Numerics](PrimitiveTypes#numerics)
-    * [Strings](PrimitiveTypes#strings)
-    * [User-defined Primitive Types](PrimitiveTypes#user-defined-primitive-types)
+    * [Numerics](#wiki-numerics)
+    * [Strings](#wiki-strings)
+    * [User-defined Primitive Types](#wiki-user-defined-primitive-types)
 * [Next](CompoundTypes)
 
 -----------------------------------------------------------
@@ -246,7 +246,7 @@ BinData supports two types of strings - fixed size and zero terminated.
 Strings are treated internally as a sequence of 8bit bytes.  This is the
 same as strings in Ruby 1.8.  BinData fully supports Ruby 1.9/2.0 string
 encodings.  See this [FAQ
-entry](FAQ#im-using-ruby-19--how-do-i-use-string-encodings-with-bindata) for
+entry](FAQ#wiki-im-using-ruby-19--how-do-i-use-string-encodings-with-bindata) for
 details.
 
 ### Fixed Sized Strings

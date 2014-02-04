@@ -1,13 +1,13 @@
 ### Navigation
 
 * [Prev](PrimitiveTypes)
-    * [Arrays](CompoundTypes#arrays)
-    * [Choices](CompoundTypes#choices)
+    * [Arrays](#wiki-arrays)
+    * [Choices](#wiki-choices)
 * [Next](CommonOperations)
 
 ---------------------------------------------------------------------------
 Compound types contain more that a single value.  These types are
-[Records](Records), [Arrays](CompoundTypes#arrays) and [Choices](CompoundTypes#choices).
+[Records](Records), [Arrays](#wiki-arrays) and [Choices](#wiki-choices).
 
 ## Arrays
 
@@ -67,8 +67,8 @@ end
 
 
 If the block form has multiple types declared, they are interpreted as
-the contents of an [anonymous `struct`](Records#nested-records).  To illustrate
-this, consider the following representation of a polygon.
+the contents of an [anonymous `struct`](Records#wiki-nested-records).
+To illustrate this, consider the following representation of a polygon.
 
 ```ruby
 class Polygon < BinData::Record
