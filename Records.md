@@ -252,6 +252,15 @@ end
 In the above example, the `comment` field is only included in the record
 if the value of the `comment_flag` field is non zero.
 
+You can determine if an `:onlyif` field is included with the `#field?`
+method.
+
+```ruby
+obj = RecordWithOptionalField.read "..."
+
+puts obj.comment if obj.comment?
+```
+
 ## Virtual fields
 
 Occasionally you need to perform some `assert` checks on multiple related
