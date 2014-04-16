@@ -5,6 +5,7 @@
     * [Dependencies between fields](#wiki-dependencies-between-fields)
     * [Nested records](#wiki-nested-records)
     * [Optional fields](#wiki-optional-fields)
+    * [Aligned fields](#wiki-aligned-fields)
     * [Virtual fields](#wiki-virtual-fields)
 * [Next](PrimitiveTypes)
 
@@ -259,6 +260,62 @@ method.
 obj = RecordWithOptionalField.read "..."
 
 puts obj.comment if obj.comment?
+```
+
+## Aligned fields
+
+Compiled languages often generate binary structures where the fields are
+aligned to set byte boundaries.  These byte boundaries are typically the word
+size of the architecture.  The generated structure employ padding between
+fields that aren't a multiple of this byte alignment.
+
+The `:byte_align` parameter can be supplied to fields to ensure that they occur
+on the aligned byte boundary.
+
+```ruby
+class RecordWithAlignedFields < BinData::Record
+  endian :little
+  uint32 :a, :byte_align => 4
+  uint16 :b, :byte_align => 2
+  uint32 :c, :byte_align => 4
+  uint8  :d
+  uint16 :e, :byte_align => 2
+  uint32 :f, :byte_align => 4
+end
+
+r = RecordWithAlignedFields.new
+r.a.rel_offset #=> 0
+r.b.rel_offset #=> 4
+r.c.rel_offset #=> 8
+r.d.rel_offset #=> 12
+r.e.rel_offset #=> 14
+r.f.rel_offset #=> 16
+```
+
+You can DRY the declaration by creating integer types that are automatically aligned.
+
+```ruby
+class AUint32Le < BinData::Uint32le
+  default_parameter :byte_align => 4
+end
+
+class AUint16Le < BinData::Uint16le
+  default_parameter :byte_align => 2
+end
+
+class AUint8 < BinData::Uint8
+  # aliased for consistency
+end
+
+class RecordWithAlignedFields2 < BinData::Record
+  endian :little
+  a_uint32 :a
+  a_uint16 :b
+  a_uint32 :c
+  a_uint8  :d
+  a_uint16 :e
+  a_uint32 :f
+end
 ```
 
 ## Virtual fields
