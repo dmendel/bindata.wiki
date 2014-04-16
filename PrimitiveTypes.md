@@ -126,8 +126,8 @@ The `be` | `le` suffix may be omitted if the `endian` keyword is in use.
 
 ### Bit based integers
 
-These integers are used to define bitfields in records.  Bitfields are
-by default unsigned and big endian but signed and little endian may be specified
+These integers are used to define bitfields in records.  Bitfields default
+to unsigned and big endian, but signed and little endian may be specified
 explicitly.  Little endian bitfields are rare, but do occur in older file
 formats (e.g.  The file allocation table for FAT12 filesystems is stored as an
 array of 12bit little endian integers).
@@ -154,7 +154,7 @@ Examples of bit based integers are:
 `sbit32`
 :   32 bit signed big endian integer
 
-The difference between byte and bit base integers of the same number of
+The difference between byte and bit based integers of the same number of
 bits (e.g. `uint8` vs `bit8`) is one of alignment.
 
 This example is packed as 3 bytes
@@ -179,6 +179,20 @@ class B < BinData::Record
 end
 
 Data is stored as: AAAABBBB BBBBCCCC
+```
+
+The number of bits in a bit based integer can be declared dynamically with the
+`:nbits` parameter.  Bit based integers exist for all four combinations of
+signed and endian (`bit`, `sbit`, `bit_le`, `sbit_le`).
+
+```ruby
+class Rectangle < BinData::Record
+  bit5 :bit_length
+  sbit :xmin, :nbits => :bit_length
+  sbit :xmax, :nbits => :bit_length
+  sbit :ymin, :nbits => :bit_length
+  sbit :ymax, :nbits => :bit_length
+end
 ```
 
 ### Floating point numbers
