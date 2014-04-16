@@ -93,6 +93,8 @@ The increase in clarity can be seen with the above example.  The
 `endian` keyword will cascade to nested types, as illustrated with the
 array in the above example.
 
+### Endian with custom types
+
 The endian keyword can also be used to identify custom types that have
 endianness.  To do this, the class name of the custom types must end with
 `Le` for little endian, and `Be` for big endian.
@@ -115,6 +117,46 @@ class Rectangle < BinData::Record
   coord  :upper_left     # <-- Here CoordLe is automatically
   coord  :lower_right    # <-- assumed
 end
+```
+
+### Declaring both :big and :little endian custom types
+
+You may wish to declare `:big` and `:little` versions of a custom
+type.
+
+```ruby
+class Coord < BinData::Record
+  endian :big_and_little
+  int16  :x
+  int16  :y
+end
+```
+is equivalent to
+```ruby
+class CoordLe < BinData::Record
+  endian :little
+  int16  :x
+  int16  :y
+end
+
+class CoordBe < BinData::Record
+  endian :big
+  int16  :x
+  int16  :y
+end
+```
+
+The `:endian` can be specified when instantiating the type.
+
+```ruby
+class Coord < BinData::Record
+  endian :big_and_little
+  int16  :x
+  int16  :y
+end
+
+c = Coord.new(:endian => :big, :x => 1, :y => 2)
+c.to_binary_s #=> "\x00\x01\x00\x02"
 ```
 
 ## Dependencies between fields
