@@ -105,7 +105,7 @@ class MyRecord < BinData::Record
     string :b, :length => 10
     uint16 :c
     ...
-    string :padding, :length => lambda { 100 - padding.offset + one_hundred_bytes.offset }
+    string :padding, :length => lambda { 100 - padding.rel_offset }
   end
 end
 ```

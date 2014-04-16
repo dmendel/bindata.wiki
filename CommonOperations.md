@@ -122,26 +122,27 @@ obj.snapshot #=> 2
 obj.snapshot.class #=> Fixnum
 ```
 
-#### `#offset`
-
-Returns the offset of this object with respect to the most distant
-ancestor structure it is contained within.  This is most likely to
-be used with arrays and records.
-
-```ruby
-class Tuple < BinData::Record
-  int8 :a
-  int8 :b
-end
-
-arr = BinData::Array.new(:type => :tuple, :initial_length => 3)
-arr[2].b.offset #=> 5
-```
-
 #### `#rel_offset`
 
 Returns the offset of this object with respect to the parent
-structure it is contained within.  Compare this to `#offset`.
+structure it is contained within.
+
+```ruby
+class Tuple < BinData::Record
+  string :name, :length => 10
+  int8 :a
+  int8 :b
+end
+
+t = Tuple.new
+t.b.rel_offset #=> 11
+```
+
+#### `#abs_offset`
+
+Returns the offset of this object with respect to the most distant
+ancestor structure it is contained within.  This is most likely to
+be used with arrays and records.  Compare this to `#rel_offset`.
 
 ```ruby
 class Tuple < BinData::Record
@@ -150,6 +151,7 @@ class Tuple < BinData::Record
 end
 
 arr = BinData::Array.new(:type => :tuple, :initial_length => 3)
+arr[2].b.abs_offset #=> 5
 arr[2].b.rel_offset #=> 1
 ```
 
