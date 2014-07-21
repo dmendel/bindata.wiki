@@ -12,7 +12,7 @@
 BinData provides support for the most commonly used primitive types that
 are used when working with binary data.  Namely:
 
-*   fixed size strings
+*   length based strings
 *   zero terminated strings
 *   byte based integers - signed or unsigned, big or little endian and
     of any size
@@ -256,21 +256,21 @@ Three of the fields have parameters.
 
 ## Strings
 
-BinData supports two types of strings - fixed size and zero terminated.
+BinData supports two types of strings - explicitly sized and zero terminated.
 Strings are treated internally as a sequence of 8bit bytes.  This is the
 same as strings in Ruby 1.8.  BinData fully supports Ruby 1.9/2.0 string
 encodings.  See this [FAQ
 entry](FAQ#wiki-im-using-ruby-19--how-do-i-use-string-encodings-with-bindata) for
 details.
 
-### Fixed Sized Strings
+### Sized Strings
 
-Fixed sized strings may have a set length (in bytes).  If an assigned
+Sized strings may have a set length (in bytes).  If an assigned
 value is shorter than this length, it will be padded to this length.  If
 no length is set, the length is taken to be the length of the assigned
 value.
 
-There are several parameters that are specific to fixed sized strings.
+There are several parameters that are specific to sized strings.
 
 #### `:length`
 
