@@ -91,7 +91,7 @@ obj.assign("bar") #=> raises ValidityError
 
 A combination of `:assert` and `:value`.  Used as a shortcut when
 both `:assert` and `:value` have the same values.  The following
-are equivalent.
+are logically equivalent.
 
 ```ruby
 obj = BinData::Uint32Be.new(:assert => 42, :value => 42)
@@ -272,16 +272,6 @@ value.
 
 There are several parameters that are specific to fixed sized strings.
 
-#### `:read_length`
-
-The length in bytes to use when reading a value.
-
-```ruby
-obj = BinData::String.new(:read_length => 5)
-obj.read("abcdefghij")
-obj #=> "abcde"
-```
-
 #### `:length`
 
 The fixed length of the string.  If a shorter string is set, it
@@ -299,6 +289,19 @@ obj #=> "abcd\000\000"
 obj = BinData::String.new(:length => 6)
 obj.assign("abcdefghij")
 obj #=> "abcdef"
+```
+
+#### `:read_length`
+
+The length in bytes to use when reading a value.  This is used in the case
+where a string is read but a different length string is to be written.
+
+```ruby
+obj = BinData::String.new(:read_length => 5)
+obj.read("abcdefghij")
+obj #=> "abcde"
+obj.assign("abc")
+obj.write(io) #=> "abc"
 ```
 
 #### `:pad_front` or `:pad_left`
