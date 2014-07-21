@@ -304,6 +304,19 @@ obj.assign("abc")
 obj.write(io) #=> "abc"
 ```
 
+`:read_length` is also needed to prevent ambiguity when declaring a String with
+both value and length.
+
+The following is ambiguous.  Does it read 2 or 3 bytes?  Does it write 2 or 3 bytes?
+```ruby
+obj = BinData::String.new(:value => "abc", :length => 2)
+```
+
+Using `:read_length` prevents the ambiguity.  It reads 2, but writes 3 bytes.
+```ruby
+obj = BinData::String.new(:value => "abc", :read_length => 2)
+```
+
 #### `:pad_front` or `:pad_left`
 
 Boolean, default `false`.  Signifies that the padding occurs at the front
