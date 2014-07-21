@@ -294,7 +294,7 @@ obj #=> "abcdef"
 #### `:read_length`
 
 The length in bytes to use when reading a value.  This is used in the case
-where a string is read but a different length string is to be written.
+where a string is read and then written with a possibly different length.
 
 ```ruby
 obj = BinData::String.new(:read_length => 5)
