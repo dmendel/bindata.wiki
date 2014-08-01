@@ -304,6 +304,8 @@ obj = RecordWithOptionalField.read "..."
 puts obj.comment if obj.comment?
 ```
 
+A more advanced usage of `:onlyif` can be found in the `file_name` and `comment` fields of the [gzip example](/dmendel/bindata/blob/master/examples/gzip.rb).
+
 ## Aligned fields
 
 Compiled languages often generate binary structures where the fields are
