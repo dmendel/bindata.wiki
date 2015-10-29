@@ -55,6 +55,16 @@ obj = BinData::Uint16be.new(4660)
 obj.to_binary_s #=> "\022\064"
 ```
 
+#### `#to_hex`
+
+Returns the binary data representation of this object as an ascii hexadecimal
+string.
+
+```ruby
+obj = BinData::Uint16be.new(4660)
+obj.to_hex #=> "1234"
+```
+
 ## Manipulating
 
 #### `#assign(value)`
