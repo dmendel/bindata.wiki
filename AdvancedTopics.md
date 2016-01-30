@@ -1,6 +1,7 @@
 ### Navigation
 
 * [Prev](CommonOperations)
+    * [Namespaces](#wiki-namespaces)
     * [Debugging](#wiki-debugging)
     * [Buffers](#wiki-buffers)
     * [Parameterizing Types](#wiki-parameterizing-user-defined-types)
@@ -12,6 +13,49 @@
 * [Next](FAQ)
 
 ---------------------------------------------------------------------------
+
+## Namespaces
+
+Namespaces are a common solution to the problem of too many names.  Here is
+how BinData addresses the problem.
+
+BinData types are named based on their class name.  Any module hierarchy is
+ignored, which results in a flat namespace.  Any desired namespace
+hierarchy must be explicitly encoded into the classname by the user.
+
+```ruby
+class Ns1Foo < BinData::Record
+end
+
+class Ns1Bar < BinData::Record
+end
+
+class Ns2Foo < BinData::Record
+end
+```
+
+The obvious downside to this is a verbose class declaration.
+```ruby
+class MyClass < BinData::Record
+  ns2_foo :a
+  ns1_bar :b
+  ns2_foo :c
+end
+```
+
+BinData provides the `search_prefix` keyword to help DRY up the verbosity.
+```ruby
+class MyClass < BinData::Record
+  search_prefix ns2, ns1
+  foo :a   # searches for ns2_foo then ns1_foo => resolves to ns2_foo
+  bar :b   # searches for ns2_bar then ns1_bar => resolves to ns1_bar
+  foo :c
+end
+```
+
+`search_prefix` provides a similar function to the `endian` keyword.  Whereas
+`endian` allows the suffix of a type to be omitted, `search_prefix` allows
+omission of the prefix.
 
 ## Debugging
 
