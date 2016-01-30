@@ -53,8 +53,8 @@ class MyClass < BinData::Record
 end
 ```
 
-`search_prefix` provides a similar function to the `endian` keyword.  Whereas
-`endian` allows the suffix of a type to be omitted, `search_prefix` allows
+`search_prefix` provides a similar function to the [`endian`](Records#specifying-default-endian) keyword.  Whereas
+[`endian`](Records#specifying-default-endian) allows the suffix of a type to be omitted, `search_prefix` allows
 omission of the prefix.
 
 ## Debugging
