@@ -324,6 +324,11 @@ class MyData < BinData::Record
 end
 ```
 
+Skip also has a `:to_abs_offset` convenience option as an alternative to
+`:length:`.  It will advance the stream to the given absolute offset.  Skipping
+backwards is not supported.  If you need to skip backwards then you must do
+this outside of BinData.
+
 ## Determining stream length
 
 Some file formats don't use length fields but rather read until the end
