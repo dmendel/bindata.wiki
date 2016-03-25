@@ -4,7 +4,7 @@
     * [How do I use string encodings with BinData?](#how-do-i-use-string-encodings-with-bindata)
     * [How do I speed up initialization?](#how-do-i-speed-up-initialization)
     * [How do I model this complex nested format?](#how-do-i-model-this-complex-nested-format)
-    * [How do I seek backwards in the data stream?](#how-do-i-see-backwards-in-the-data-stream)
+    * [How do I seek backwards in the data stream?](#how-do-i-seek-backwards-in-the-data-stream)
 * [Next](Alternatives)
 
 ---------------------------------------------------------------------------
