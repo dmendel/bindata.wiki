@@ -1,12 +1,12 @@
 ### Navigation
 
 * [Prev](Overview)
-    * [Specifying default endian](#wiki-specifying-default-endian)
-    * [Dependencies between fields](#wiki-dependencies-between-fields)
-    * [Nested records](#wiki-nested-records)
-    * [Optional fields](#wiki-optional-fields)
-    * [Aligned fields](#wiki-aligned-fields)
-    * [Virtual fields](#wiki-virtual-fields)
+    * [Specifying default endian](#specifying-default-endian)
+    * [Dependencies between fields](#dependencies-between-fields)
+    * [Nested records](#nested-records)
+    * [Optional fields](#optional-fields)
+    * [Aligned fields](#aligned-fields)
+    * [Virtual fields](#virtual-fields)
 * [Next](PrimitiveTypes)
 
 -----------------------------------------------------------

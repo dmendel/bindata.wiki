@@ -1,9 +1,9 @@
 ### Navigation
 
 * [Prev](AdvancedTopics)
-    * [How do I use string encodings with BinData?](#wiki-how-do-i-use-string-encodings-with-bindata)
-    * [How do I speed up initialization?](#wiki-how-do-i-speed-up-initialization)
-    * [How do I model this complex nested format?](#wiki-how-do-i-model-this-complex-nested-format)
+    * [How do I use string encodings with BinData?](#how-do-i-use-string-encodings-with-bindata)
+    * [How do I speed up initialization?](#how-do-i-speed-up-initialization)
+    * [How do I model this complex nested format?](#how-do-i-model-this-complex-nested-format)
 * [Next](Alternatives)
 
 ---------------------------------------------------------------------------
