@@ -4,7 +4,7 @@
     * [How do I use string encodings with BinData?](#how-do-i-use-string-encodings-with-bindata)
     * [How do I speed up initialization?](#how-do-i-speed-up-initialization)
     * [How do I model this complex nested format?](#how-do-i-model-this-complex-nested-format)
-    * [How do I seek backwards in the data stream?](#how-do-i-seek-backwards-in-the-data-stream)
+    * [How do I seek around in the data stream?](#how-do-i-seek-around-in-the-data-stream)
 * [Next](Alternatives)
 
 ---------------------------------------------------------------------------
@@ -90,6 +90,6 @@ IP tunneling.  Here is an example of the simplest possible recursive TLV structu
 a [list that can contains atoms or other
 lists](http://github.com/dmendel/bindata/blob/master/examples/list.rb).
 
-## How do I seek backwards in the data stream?
+## How do I seek around in the data stream?
 
 See [Multi-pass I/O](AdvancedIO#multi-pass-io).
