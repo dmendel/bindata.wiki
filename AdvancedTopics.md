@@ -3,14 +3,11 @@
 * [Prev](CommonOperations)
     * [Namespaces](#namespaces)
     * [Debugging](#debugging)
-    * [Buffers](#buffers)
     * [Parameterizing Types](#parameterizing-user-defined-types)
     * [Extending existing Types](#extending-existing-types)
     * [Dynamically creating Types](#dynamically-creating-types)
-    * [Skipping over unused data](#skipping-over-unused-data)
-    * [Determining stream length](#determining-stream-length)
     * [Advanced Bitfields](#advanced-bitfields)
-* [Next](FAQ)
+* [Next](AdvancedIO)
 
 ---------------------------------------------------------------------------
 
@@ -131,56 +128,6 @@ obj.snapshot #=> {"c"=>"cccccccccc"}
 obj.to_binary_s #=> "aaaaaaaaaabbbbbbbbbbcccccccccc"
 ```
 
-## Buffers
-
-A buffer is a block of bytes of fixed size. Buffers are useful when you don't
-wish to manually calculate padding or if you know the size of the data but not
-the exact contents.
-
-Here we have a collection of various fields that are contained within a 100
-byte block. The fields don't total 100 bytes so we need to add padding.
-
-```ruby
-class MyRecord < BinData::Record
-  endian :little
-
-  struct :one_hundred_bytes
-    uint8  :a
-    string :b, :length => 10
-    uint16 :c
-    ...
-    string :padding, :length => lambda { 100 - padding.rel_offset }
-  end
-end
-```
-
-Using a buffer removes the need to calculate this padding.
-
-```ruby
-class MyRecord < BinData::Record
-  endian :little
-
-  buffer :one_hundred_bytes, :length => 100
-    uint8  :a
-    string :b, :length => 10
-    uint16 :c
-    ...
-  end
-end
-```
-
-A buffer is also useful when there is an array defined by number of bytes
-rather than number of elements.
-
-```ruby
-class StringTable < BinData::Record
-  uint16le :table_size_in_bytes
-  buffer :strings, :length => :table_size_in_bytes do
-    array :type => :stringz, :read_until => :eof
-  end
-end
-```
-
 ## Parameterizing User Defined Types
 
 All BinData types have parameters that allow the behaviour of an object
@@ -294,68 +241,11 @@ BinData::Struct.new(:name => :my_new_type,
 array = BinData::Array.new(:type => :my_new_type)
 ```
 
-## Skipping over unused data
-
-Some structures contain binary data that is irrelevant to your purposes.
-
-Say you are interested in 50 bytes of data located 10 megabytes into the
-stream.  One way of accessing this useful data is:
-
-```ruby
-class MyData < BinData::Record
-  string :length => 10 * 1024 * 1024
-  string :data, :length => 50
-end
-```
-
-The advantage of this method is that the irrelevant data is preserved
-when writing the record.  The disadvantage is that even if you don't care
-about preserving this irrelevant data, it still occupies memory.
-
-If you don't need to preserve this data, an alternative is to use
-`skip` instead of `string`.  When reading it will seek over the irrelevant
-data and won't consume space in memory.  When writing it will write
-`:length` number of zero bytes.
-
-```ruby
-class MyData < BinData::Record
-  skip :length => 10 * 1024 * 1024
-  string :data, :length => 50
-end
-```
-
-Skip also has a `:to_abs_offset` convenience option as an alternative to
-`:length:`.  It will advance the stream to the given absolute offset.  Skipping
-backwards is not supported.  If you need to skip backwards then you must do
-this outside of BinData.
-
-## Determining stream length
-
-Some file formats don't use length fields but rather read until the end
-of the file.  The stream length is needed when reading these formats.  The
-`count_bytes_remaining` keyword will give the number of bytes remaining in the
-stream.
-
-Consider a string followed by a 2 byte checksum.  The length of the string is
-not specified but is implied by the file length.
-
-```ruby
-class StringWithChecksum < BinData::Record
-  count_bytes_remaining :bytes_remaining
-  string :the_string, :read_length => lambda { bytes_remaining - 2 }
-  int16le :checksum
-end
-```
-
-These file formats only work with seekable streams (e.g. files).  These formats
-do not stream well as they must be buffered by the client before being
-processed.  Consider using an explicit length when creating a new file format
-as it is easier to work with.
-
 ## Advanced Bitfields
 
-Most types in a record are byte oriented.  [Bitfields](#bit_based_integers)
-allow access to individual bits in an octet stream.
+Most types in a record are byte oriented.
+[Bitfields](PrimitiveTypes#bit_based_integers) allow access to individual bits
+in an octet stream.
 
 Sometimes a bitfield has unused elements such as
 

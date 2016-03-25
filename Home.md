@@ -15,7 +15,8 @@ ruby's `#pack` and `#unpack` methods.
 * [Primitive Types](wiki/PrimitiveTypes)
 * [Compound Types](wiki/CompoundTypes)
 * [Common Operations](wiki/CommonOperations)
-* [AdvancedTopics](wiki/AdvancedTopics)
+* [Advanced Topics](wiki/AdvancedTopics)
+* [Advanced I/O](wiki/AdvancedIO)
 * [FAQ](wiki/FAQ)
 * [Alternatives](wiki/Alternatives)
 

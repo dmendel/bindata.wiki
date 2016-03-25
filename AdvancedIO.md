@@ -1,0 +1,214 @@
+### Navigation
+
+* [Prev](AdvancedTopics)
+    * [Buffers](#buffers)
+    * [Skipping over unused data](#skipping-over-unused-data)
+    * [Determining stream length](#determining-stream-length)
+    * [Multi-pass I/O](#multi-pass-i-o)
+* [Next](FAQ)
+
+---------------------------------------------------------------------------
+
+## Buffers
+
+A buffer is a block of bytes of fixed size. Buffers are useful when you don't
+wish to manually calculate padding or if you know the size of the data but not
+the exact contents.
+
+Here we have a collection of various fields that are contained within a 100
+byte block. The fields don't total 100 bytes so we need to add padding.
+
+```ruby
+class MyRecord < BinData::Record
+  endian :little
+
+  struct :one_hundred_bytes
+    uint8  :a
+    string :b, :length => 10
+    uint16 :c
+    ...
+    string :padding, :length => lambda { 100 - padding.rel_offset }
+  end
+end
+```
+
+Using a buffer removes the need to calculate this padding.
+
+```ruby
+class MyRecord < BinData::Record
+  endian :little
+
+  buffer :one_hundred_bytes, :length => 100
+    uint8  :a
+    string :b, :length => 10
+    uint16 :c
+    ...
+  end
+end
+```
+
+A buffer is also useful when there is an array defined by number of bytes
+rather than number of elements.
+
+```ruby
+class StringTable < BinData::Record
+  uint16le :table_size_in_bytes
+  buffer :strings, :length => :table_size_in_bytes do
+    array :type => :stringz, :read_until => :eof
+  end
+end
+```
+
+## Skipping over unused data
+
+Some structures contain binary data that is irrelevant to your purposes.
+
+Say you are interested in 50 bytes of data located 10 megabytes into the
+stream.  One way of accessing this useful data is:
+
+```ruby
+class MyData < BinData::Record
+  string :length => 10 * 1024 * 1024
+  string :data, :length => 50
+end
+```
+
+The advantage of this method is that the irrelevant data is preserved
+when writing the record.  The disadvantage is that even if you don't care
+about preserving this irrelevant data, it still occupies memory.
+
+If you don't need to preserve this data, an alternative is to use
+`skip` instead of `string`.  When reading it will seek over the irrelevant
+data and won't consume space in memory.  When writing it will write
+`:length` number of zero bytes.
+
+```ruby
+class MyData < BinData::Record
+  skip :length => 10 * 1024 * 1024
+  string :data, :length => 50
+end
+```
+
+Skip also has a `:to_abs_offset` convenience option as an alternative to
+`:length:`.  It will advance the stream to the given absolute offset.  Skipping
+backwards is not supported.  If you need to skip backwards then you should
+refer to [Multi-pass I/O](#multi-pass-i-o) below.
+
+## Determining stream length
+
+Some file formats don't use length fields but rather read until the end
+of the file.  The stream length is needed when reading these formats.  The
+`count_bytes_remaining` keyword will give the number of bytes remaining in the
+stream.
+
+Consider a string followed by a 2 byte checksum.  The length of the string is
+not specified but is implied by the file length.
+
+```ruby
+class StringWithChecksum < BinData::Record
+  count_bytes_remaining :bytes_remaining
+  string :the_string, :read_length => lambda { bytes_remaining - 2 }
+  int16le :checksum
+end
+```
+
+These file formats only work with seekable streams (e.g. files).  These formats
+do not stream well as they must be buffered by the client before being
+processed.  Consider using an explicit length when creating a new file format
+as it is easier to work with.
+
+
+## Multi-pass I/O
+
+BinData optimises for single pass file formats.  A single pass format is one
+that is processed as a sequential stream of bytes.
+
+Some file formats require multi pass I/O - i.e. they require seeking backwards
+in the stream.  BinData provides for this with `delayed_io` fields.
+`delayed_io` are similar to [virtual fields](Records#virtual-fields) in that
+they aren't read or written along with the other fields.
+
+Let's consider a file format that contains a directory of people, represented
+by name and age.  The person records are of variable length, so an offset array
+is provided for easy lookup.
+
+```ruby
+class Person < BinData::Record
+  uint8  :name_len, :value => lambda { name.length }
+  string :name,     :read_length => :name_len
+  uint8  :age
+end
+
+class Directory < BinData::Record
+  endian :little
+  uint32 :num_entries
+  array  :offsets, :type => :uint32, :initial_length => :num_entries
+
+  array  :people, :initial_length => :num_entries do
+    delayed_io :type => :person, :read_abs_offset => lambda { offsets[index] }
+  end
+end
+```
+
+This file format is multi pass as the offsets may not necessarily refer to the
+person data sequentially.  e.g. The people could be stored in alphabetical
+order while the offsets could order them by age.
+
+Reading the directory will read the `offsets` field, but will not read any
+person data.
+
+```ruby
+d = Directory.read(io)
+
+d.num_entries       #=> 200
+d.offsets.length    #=> 200
+d.offsets.num_bytes #=> 800
+
+d.people.length     #=> 200
+d.people.num_bytes  #=>   0
+
+d.people[50]        #=> { :name_len => 0, :name => "", :age => 0 }
+```
+
+The person data won't be read until explicitly requested.
+
+```ruby
+d = Directory.read(io)
+d.people[50].read_now!
+d.people[50] #=> { :name_len => 13, :name => "Charlie Brown", :age => 8 }
+```
+
+To request all entries we could read like this:
+
+```ruby
+d = Directory.read(io) { |obj| obj.people.each { |per| per.read_now! } }
+d.people[50] #=> { :name_len => 13, :name => "Charlie Brown", :age => 8 }
+```
+
+However, if we want BinData to perform the multiple passes for us
+automatically, we can use the `auto_call_delayed_io` keyword.
+
+```ruby
+class Directory < BinData::Record
+  auto_call_delayed_io
+
+  endian :little
+  uint32 :num_entries
+  array  :offsets, :type => :uint32, :initial_length => :num_entries
+
+  array  :people, :initial_length => :num_entries do
+    delayed_io :type => :person, :read_abs_offset => lambda { offsets[index] }
+  end
+end
+
+d = Directory.read(io)
+d.people[50] #=> { :name_len => 13, :name => "Charlie Brown", :age => 8 }
+```
+
+Multi-pass writing is similar in that writing is not performed until
+`#write_now!` is called.
+
+Note that `#num_bytes` may behave unexpectedly when using `delayed_io`.  It
+will behave as normal when using the `auto_call_delayed_io` keyword.  When not
+using this keyword `#num_bytes` will only return the number of bytes for a
+single pass as the number of passes hasn't be specified yet.
