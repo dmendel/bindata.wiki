@@ -4,6 +4,7 @@
     * [How do I use string encodings with BinData?](#how-do-i-use-string-encodings-with-bindata)
     * [How do I speed up initialization?](#how-do-i-speed-up-initialization)
     * [How do I model this complex nested format?](#how-do-i-model-this-complex-nested-format)
+    * [How do I seek backwards in the data stream?](#how-do-i-see-backwards-in-the-data-stream)
 * [Next](Alternatives)
 
 ---------------------------------------------------------------------------
@@ -88,3 +89,7 @@ Modelling this structure can be difficult when the nesting is recursive, e.g.
 IP tunneling.  Here is an example of the simplest possible recursive TLV structure,
 a [list that can contains atoms or other
 lists](http://github.com/dmendel/bindata/blob/master/examples/list.rb).
+
+## How do I seek backwards in the data stream?
+
+See [AdvancedIO#multi-pass-io](Multi-pass I/O).

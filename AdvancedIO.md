@@ -4,7 +4,7 @@
     * [Buffers](#buffers)
     * [Skipping over unused data](#skipping-over-unused-data)
     * [Determining stream length](#determining-stream-length)
-    * [Multi-pass I/O](#multi-pass-i-o)
+    * [Multi-pass I/O](#multi-pass-io)
 * [Next](FAQ)
 
 ---------------------------------------------------------------------------
@@ -92,7 +92,7 @@ end
 Skip also has a `:to_abs_offset` convenience option as an alternative to
 `:length:`.  It will advance the stream to the given absolute offset.  Skipping
 backwards is not supported.  If you need to skip backwards then you should
-refer to [Multi-pass I/O](#multi-pass-i-o) below.
+refer to [Multi-pass I/O](#multi-pass-io) below.
 
 ## Determining stream length
 
