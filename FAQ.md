@@ -92,4 +92,4 @@ lists](http://github.com/dmendel/bindata/blob/master/examples/list.rb).
 
 ## How do I seek backwards in the data stream?
 
-See [AdvancedIO#multi-pass-io](Multi-pass I/O).
+See [Multi-pass I/O](AdvancedIO#multi-pass-io).
