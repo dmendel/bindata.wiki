@@ -94,6 +94,29 @@ Skip also has a `:to_abs_offset` convenience option as an alternative to
 backwards is not supported.  If you need to skip backwards then you should
 refer to [Multi-pass I/O](#multi-pass-io) below.
 
+Sometimes you don't know the offset that the data is located at.  You can skip
+directly to the data by using assertions to specify a pattern to search for.
+It is better to be as specific as possible to avoid false matches.
+
+```ruby
+class MyData < BinData::Record
+  endian :little
+
+  # skip to 'ST' followed by int16 between 10 and 1000
+  skip do
+    string :read_length => 2, :assert => "ST"
+    uint16 :assert => lambda { [10..1000].include? value }
+  end
+
+  # we are now aligned
+  string :sig, :read_length => 2
+  uint16 :count
+  array  :my_data, :length => :count
+  ...
+end
+```
+  
+
 ## Determining stream length
 
 Some file formats don't use length fields but rather read until the end
