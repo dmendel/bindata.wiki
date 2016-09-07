@@ -47,6 +47,12 @@ class MyRecord < BinData::Record
 end
 ```
 
+The amount of padding in a buffer can be calculated if needed.
+
+```ruby
+buffer.num_bytes - buffer.raw_num_bytes
+```
+
 A buffer is also useful when there is an array defined by number of bytes
 rather than number of elements.
 
