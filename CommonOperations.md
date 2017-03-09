@@ -160,9 +160,14 @@ class Tuple < BinData::Record
   int8 :b
 end
 
-arr = BinData::Array.new(:type => :tuple, :initial_length => 3)
-arr[2].b.abs_offset #=> 5
-arr[2].b.rel_offset #=> 1
+class MyRecord < BinData::Record
+  tuple :t1
+  tuple :t2
+end
+
+obj = MyRecord.new
+obj.t2.b.abs_offset #=> 3
+obj.t2.b.rel_offset #=> 1
 ```
 
 #### `#inspect`
