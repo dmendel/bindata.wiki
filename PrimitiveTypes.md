@@ -140,7 +140,7 @@ endian.  All other fields are byte-aligned.
 Examples of bit based integers are:
 
 `bit1`
-:   1 bit big endian integer (may be used as boolean)
+:   1 bit big endian integer (may be used as boolean, see [below](#bit1-acting-as-boolean).)
 
 `bit4_le`
 :   4 bit little endian integer
@@ -194,7 +194,19 @@ class Rectangle < BinData::Record
   sbit :ymax, :nbits => :bit_length
 end
 ```
+#### Bit1 acting as boolean
 
+`Bit1` can be assigned boolean values as a convenience. The resultant value will be either 0 or 1, regardless of whether the assigned value was an integer or boolean.
+```ruby
+bit = BinData::Bit1.new
+
+bit = true
+bit.value #=> 1
+
+bit = false
+bit.value #=> 0
+
+```
 ### Floating point numbers
 
 BinData supports 32 and 64 bit floating point numbers, in both big and
