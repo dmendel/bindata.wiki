@@ -132,6 +132,24 @@ obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3, 4, 5, 6, 7]
 ```
 
+### Byte arrays
+
+There is a performance enhancement for byte arrays.
+
+`BinData::Uint8Array` is a (mostly) drop in replacement for `BinData::Array.new(:type => :uint8)`.
+
+When you have
+
+```ruby
+obj = BinData::Array.new(:type => :uint8, :initial_length => 10)
+```
+
+you can replace it with the following for increased performance.
+
+```ruby
+obj = BinData::Uint8Array.new(:initial_length => 10)
+```
+
 ## Choices
 
 A Choice is a collection of data objects of which only one is active at
