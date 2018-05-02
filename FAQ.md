@@ -5,6 +5,7 @@
     * [How do I speed up initialization?](#how-do-i-speed-up-initialization)
     * [How do I model this complex nested format?](#how-do-i-model-this-complex-nested-format)
     * [How do I seek around in the data stream?](#how-do-i-seek-around-in-the-data-stream)
+    * [I use windows and I'm getting weird results](#i-use-windows-and-im-getting-weird-results)
 * [Next](Alternatives)
 
 ---------------------------------------------------------------------------
@@ -93,3 +94,9 @@ lists](http://github.com/dmendel/bindata/blob/master/examples/list.rb).
 ## How do I seek around in the data stream?
 
 See [Multi-pass I/O](AdvancedIO#multi-pass-io).
+
+## I use windows and I'm getting weird results
+
+Windows defaults to opening files in text mode, which performs translations
+on the data when reading or writing.  Ensure you open files in
+[binary mode](https://ruby-doc.org/core/IO.html#method-c-new).
