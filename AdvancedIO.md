@@ -22,7 +22,7 @@ byte block. The fields don't total 100 bytes so we need to add padding.
 class MyRecord < BinData::Record
   endian :little
 
-  struct :one_hundred_bytes
+  struct :one_hundred_bytes do
     uint8  :a
     string :b, :length => 10
     uint16 :c
@@ -38,7 +38,7 @@ Using a buffer removes the need to calculate this padding.
 class MyRecord < BinData::Record
   endian :little
 
-  buffer :one_hundred_bytes, :length => 100
+  buffer :one_hundred_bytes, :length => 100 do
     uint8  :a
     string :b, :length => 10
     uint16 :c

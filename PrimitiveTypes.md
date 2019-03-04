@@ -94,8 +94,8 @@ both `:assert` and `:value` have the same values.  The following
 are logically equivalent.
 
 ```ruby
-obj = BinData::Uint32Be.new(:assert => 42, :value => 42)
-obj = BinData::Uint32Be.new(:asserted_value => 42)
+obj = BinData::Uint32be.new(:assert => 42, :value => 42)
+obj = BinData::Uint32be.new(:asserted_value => 42)
 ```
 
 ## Numerics
