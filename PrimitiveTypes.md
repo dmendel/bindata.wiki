@@ -142,10 +142,10 @@ Examples of bit based integers are:
 `bit1`
 :   1 bit big endian integer (may be used as boolean, see [below](#bit1-acting-as-boolean).)
 
-`bit4_le`
+`bit4le`
 :   4 bit little endian integer
 
-`sbit4_le`
+`sbit4le`
 :   4 bit signed little endian integer
 
 `bit32`
