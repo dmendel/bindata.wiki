@@ -1,6 +1,7 @@
 ### Navigation
 
 * [Prev](CompoundTypes)
+    * [Instantiation writing](#instantiation)
     * [Reading and writing](#reading-and-writing)
     * [Manipulating](#manipulating)
     * [Inspecting](#inspecting)
@@ -12,6 +13,42 @@
 
 There are operations common to all BinData types, including user defined
 ones.  These are summarised here.
+
+## Instantiation
+
+#### `::new(parameters)
+
+Creates a BinData object.
+
+```ruby
+obj = BinData::Array.new(type: :int8, initial_length: 6)
+```
+
+#### `::new(value)
+
+Creates a BinData object with an initial assigned value.
+
+```ruby
+obj = BinData::Stringz.new("hello")
+```
+This is equivalent to
+```ruby
+obj = BinData::Stringz.new
+obj.assign("hello")
+```
+
+#### `::new(value, parameters)
+
+Short cut to instantiate and assign a value in one step
+
+```ruby
+obj = BinData::Array.new([1, 2, 3], type: :int8)
+```
+This is equivalent to
+```ruby
+obj = BinData::Array.new(type: :int8)
+obj.assign([1, 2, 3])
+```
 
 ## Reading and writing
 
