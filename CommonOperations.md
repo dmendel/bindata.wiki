@@ -1,7 +1,7 @@
 ### Navigation
 
 * [Prev](CompoundTypes)
-    * [Instantiation writing](#instantiation)
+    * [Instantiation](#instantiation)
     * [Reading and writing](#reading-and-writing)
     * [Manipulating](#manipulating)
     * [Inspecting](#inspecting)
@@ -16,7 +16,7 @@ ones.  These are summarised here.
 
 ## Instantiation
 
-#### `::new(parameters)
+#### `::new(parameters)`
 
 Creates a BinData object.
 
@@ -24,7 +24,7 @@ Creates a BinData object.
 obj = BinData::Array.new(type: :int8, initial_length: 6)
 ```
 
-#### `::new(value)
+#### `::new(value)`
 
 Creates a BinData object with an initial assigned value.
 
@@ -37,7 +37,7 @@ obj = BinData::Stringz.new
 obj.assign("hello")
 ```
 
-#### `::new(value, parameters)
+#### `::new(value, parameters)`
 
 Short cut to instantiate and assign a value in one step
 
