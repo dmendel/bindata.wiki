@@ -104,7 +104,7 @@ end
 
 obj = A.read("abcdefghij")
 obj.a #=> "abcde"
-obj.rest #=" "fghij"
+obj.rest #=> "fghij"
 ```
 
 ### Hidden fields
