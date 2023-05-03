@@ -192,7 +192,7 @@ end
 
 class MyInt16 < BinData::Record
   uint8  :e, :check_value => lambda { value == 0 or value == 1 }
-  bit_little_int_16 :int, :selection => :e
+  big_little_int_16 :int, :selection => :e
 end
 ```
 
