@@ -36,6 +36,7 @@ fl.num_bytes #=> 4
 
 fl * int16 #=> 2557.90320057996
 ```
+### Common Parameters
 
 There are several parameters that are specific to all primitives.
 
@@ -45,7 +46,7 @@ This contains the initial value that the primitive will contain
 after initialization.  This is useful for setting default values.
 
 ```ruby
-obj = BinData::String.new(:initial_value => "hello ")
+obj = BinData::String.new(initial_value: "hello ")
 obj + "world" #=> "hello world"
 
 obj.assign("good-bye " )
@@ -59,14 +60,14 @@ will not change the value.  This parameter is used to define
 constants or dependent fields.
 
 ```ruby
-pi = BinData::FloatLe.new(:value => Math::PI)
+pi = BinData::FloatLe.new(value: Math::PI)
 pi.assign(3)
 puts pi #=> 3.14159265358979
 
 
 class IntList < BinData::Record
-  uint8 :len, :value => lambda { data.length }
-  array :data, :type => :uint32be
+  uint8 :len, value: -> { data.length }
+  array :data, type: :uint32be
 end
 
 list = IntList.new([1, 2, 3])
@@ -79,11 +80,11 @@ When reading or assigning, will raise a `ValidityError` if the value read does
 not match the value of this parameter.
 
 ```ruby
-obj = BinData::String.new(:assert => lambda { /aaa/ =~ value })
+obj = BinData::String.new(assert: -> { /aaa/ =~ value })
 obj.read("baaa!") #=> "baaa!"
 obj.read("bbb") #=> raises ValidityError
 
-obj = BinData::String.new(:assert => "foo")
+obj = BinData::String.new(assert: "foo")
 obj.read("foo") #=> "foo"
 obj.assign("bar") #=> raises ValidityError
 ```
@@ -95,8 +96,8 @@ both `:assert` and `:value` have the same values.  The following
 are logically equivalent.
 
 ```ruby
-obj = BinData::Uint32be.new(:assert => 42, :value => 42)
-obj = BinData::Uint32be.new(:asserted_value => 42)
+obj = BinData::Uint32be.new(assert: 42, value: 42)
+obj = BinData::Uint32be.new(asserted_value: 42)
 ```
 
 ## Numerics
@@ -189,10 +190,10 @@ signed and endian (`bit`, `sbit`, `bit_le`, `sbit_le`).
 ```ruby
 class Rectangle < BinData::Record
   bit5 :bit_length
-  sbit :xmin, :nbits => :bit_length
-  sbit :xmax, :nbits => :bit_length
-  sbit :ymin, :nbits => :bit_length
-  sbit :ymax, :nbits => :bit_length
+  sbit :xmin, nbits: :bit_length
+  sbit :xmax, nbits: :bit_length
+  sbit :ymin, nbits: :bit_length
+  sbit :ymax, nbits: :bit_length
 end
 ```
 #### Bit1 acting as boolean
@@ -235,7 +236,7 @@ Here is an example declaration for an Internet Protocol network packet.
 class IP_PDU < BinData::Record
   endian :big
 
-  bit4   :version, :value => 4
+  bit4   :version, value: 4
   bit4   :header_length
   uint8  :tos
   uint16 :total_length
@@ -247,8 +248,8 @@ class IP_PDU < BinData::Record
   uint16 :checksum
   uint32 :src_addr
   uint32 :dest_addr
-  string :options, :read_length => :options_length_in_bytes
-  string :data, :read_length => lambda { total_length - header_length_in_bytes }
+  string :options, read_length: :options_length_in_bytes
+  string :data, read_length: -> { total_length - header_length_in_bytes }
 
   def header_length_in_bytes
     header_length * 4
@@ -291,15 +292,15 @@ The fixed length of the string.  If a shorter string is set, it
 will be padded to this length.  Longer strings will be truncated.
 
 ```ruby
-obj = BinData::String.new(:length => 6)
+obj = BinData::String.new(length: 6)
 obj.read("abcdefghij")
 obj #=> "abcdef"
 
-obj = BinData::String.new(:length => 6)
+obj = BinData::String.new(length: 6)
 obj.assign("abcd")
 obj #=> "abcd\000\000"
 
-obj = BinData::String.new(:length => 6)
+obj = BinData::String.new(length: 6)
 obj.assign("abcdefghij")
 obj #=> "abcdef"
 ```
@@ -310,7 +311,7 @@ The length in bytes to use when reading a value.  This is used in the case
 where a string is read and then written with a possibly different length.
 
 ```ruby
-obj = BinData::String.new(:read_length => 5)
+obj = BinData::String.new(read_length: 5)
 obj.read("abcdefghij")
 obj #=> "abcde"
 obj.assign("abc")
@@ -322,12 +323,12 @@ both value and length.
 
 The following is ambiguous.  Does it read 2 or 3 bytes?  Does it write 2 or 3 bytes?
 ```ruby
-obj = BinData::String.new(:value => "abc", :length => 2)
+obj = BinData::String.new(value: "abc", length: 2)
 ```
 
 Using `:read_length` prevents the ambiguity.  It reads 2, but writes 3 bytes.
 ```ruby
-obj = BinData::String.new(:value => "abc", :read_length => 2)
+obj = BinData::String.new(value: "abc", read_length: 2)
 ```
 
 #### `:pad_front` or `:pad_left`
@@ -336,7 +337,7 @@ Boolean, default `false`.  Signifies that the padding occurs at the front
 of the string rather than the end.
 
 ```ruby
-obj = BinData::String.new(:length => 6, :pad_front => true)
+obj = BinData::String.new(length: 6, pad_front: true)
 obj.assign("abcd")
 obj.snapshot #=> "\000\000abcd"
 ```
@@ -348,7 +349,7 @@ set length.  Valid values are `Integers` and `Strings` of one byte.
 Multi byte padding is not supported.
 
 ```ruby
-obj = BinData::String.new(:length => 6, :pad_byte => 'A')
+obj = BinData::String.new(length: 6, pad_byte: 'A')
 obj.assign("abcd")
 obj.snapshot #=> "abcdAA"
 obj.to_binary_s #=> "abcdAA"
@@ -361,7 +362,7 @@ have all pad_bytes trimmed from the end of the string.  The value
 will not be trimmed when writing.
 
 ```ruby
-obj = BinData::String.new(:length => 6, :trim_padding => true)
+obj = BinData::String.new(length: 6, trim_padding: true)
 obj.assign("abcd")
 obj.snapshot #=> "abcd"
 obj.to_binary_s #=> "abcd\000\000"
@@ -389,8 +390,8 @@ Let us revisit the Pascal String example.
 
 ```ruby
 class PascalString < BinData::Record
-  uint8  :len,  :value => lambda { data.length }
-  string :data, :read_length => :len
+  uint8  :len,  value: -> { data.length }
+  string :data, read_length: :len
 end
 ```
 
@@ -400,8 +401,8 @@ Here's an example usage of what we'd like:
 
 ```ruby
 class Favourites < BinData::Record
-  pascal_string :language, :initial_value => "ruby"
-  pascal_string :os,       :initial_value => "unix"
+  pascal_string :language, initial_value: "ruby"
+  pascal_string :os,       initial_value: "linux"
 end
 
 f = Favourites.new
@@ -415,8 +416,8 @@ We create this type of custom string by inheriting from
 
 ```ruby
 class PascalString < BinData::Primitive
-  uint8  :len,  :value => lambda { data.length }
-  string :data, :read_length => :len
+  uint8  :len,  value: -> { data.length }
+  string :data, read_length: :len
 
   def get;   self.data; end
   def set(v) self.data = v; end
@@ -549,7 +550,7 @@ class BigInteger < BinData::BasePrimitive
   end
 
   def read_uint8(io)
-    io.readbytes(1).unpack("C").at(0)
+    io.readbytes(1).unpack1("C")
   end
 end
 ```

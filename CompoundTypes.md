@@ -1,9 +1,10 @@
 ### Navigation
 
-* [Prev](PrimitiveTypes)
+* [Table of Contents](Home)
+* [Prev (Primitive Types)](PrimitiveTypes)
     * [Arrays](#arrays)
     * [Choices](#choices)
-* [Next](CommonOperations)
+* [Next (Common Operations)](CommonOperations)
 
 ---------------------------------------------------------------------------
 Compound types contain more that a single value.  These types are
@@ -23,12 +24,12 @@ parameter and the block form.
 
 ```ruby
 class A < BinData::Record
-  array :numbers, :type => :uint8, :initial_length => 3
+  array :numbers, type: :uint8, initial_length: 3
 end
               -vs-
 
 class A < BinData::Record
-  array :numbers, :initial_length => 3 do
+  array :numbers, initial_length: 3 do
     uint8
   end
 end
@@ -39,14 +40,14 @@ array type has parameters, the block form becomes easier to read.
 
 ```ruby
 class A < BinData::Record
-   array :numbers, :type => [:uint8, {:initial_value => :index}],
-                   :initial_length => 3
+   array :numbers, type: [:uint8, {initial_value: :index}],
+                   initial_length: 3
 end
               -vs-
 
 class A < BinData::Record
-  array :numbers, :initial_length => 3 do
-    uint8 :initial_value => :index
+  array :numbers, initial_length: 3 do
+    uint8 initial_value: :index
   end
 end
 ```
@@ -57,11 +58,11 @@ declared as:
 
 ```ruby
 class NumberArray < BinData::Array
-  uint8 :initial_value => :index
+  uint8 initial_value: :index
 end
 
 class A < BinData::Record
-  number_array :numbers, :initial_length => 3
+  number_array :numbers, initial_length: 3
 end
 ```
 
@@ -73,18 +74,18 @@ To illustrate this, consider the following representation of a polygon.
 ```ruby
 class Polygon < BinData::Record
   endian :little
-  uint8 :num_points, :value => lambda { points.length }
-  array :points, :initial_length => :num_points do
+  uint8 :num_points, value: -> { points.length }
+  array :points, initial_length: :num_points do
     double :x
     double :y
   end
 end
 
 triangle = Polygon.new
-triangle.points[0].assign(:x => 1, :y => 2)
+triangle.points[0].assign(x: 1, y: 2)
 triangle.points[1].x = 3
 triangle.points[1].y = 4
-triangle.points << {:x => 5, :y => 6}
+triangle.points << {x: 5, y: 6}
 ```
 
 ### Array parameters
@@ -97,7 +98,7 @@ Specifies the initial length of a newly instantiated array.
 The array may grow as elements are inserted.
 
 ```ruby
-obj = BinData::Array.new(:type => :int8, :initial_length => 4)
+obj = BinData::Array.new(type: :int8, initial_length: 4)
 obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3, 4, 5]
 ```
@@ -112,22 +113,22 @@ parameter is the symbol `:eof`, then the array will read as much
 data from the stream as possible.
 
 ```ruby
-obj = BinData::Array.new(:type => :int8,
-                         :read_until => lambda { index == 1 })
+obj = BinData::Array.new(type: :int8,
+                         read_until: -> { index == 1 })
 obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3]
 
-obj = BinData::Array.new(:type => :int8,
-                         :read_until => lambda { element >= 3.5 })
+obj = BinData::Array.new(type: :int8,
+                         read_until: -> { element >= 3.5 })
 obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3, 4]
 
-obj = BinData::Array.new(:type => :int8,
-        :read_until => lambda { array[index] + array[index - 1] == 9 })
+obj = BinData::Array.new(type: :int8,
+        read_until: -> { array[index] + array[index - 1] == 9 })
 obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3, 4, 5]
 
-obj = BinData::Array.new(:type => :int8, :read_until => :eof)
+obj = BinData::Array.new(type: :int8, read_until: :eof)
 obj.read("\002\003\004\005\006\007")
 obj.snapshot #=> [2, 3, 4, 5, 6, 7]
 ```
@@ -136,18 +137,18 @@ obj.snapshot #=> [2, 3, 4, 5, 6, 7]
 
 There is a performance enhancement for byte arrays.
 
-`BinData::Uint8Array` is a (mostly) drop in replacement for `BinData::Array.new(:type => :uint8)`.
+`BinData::Uint8Array` is a (mostly) drop in replacement for `BinData::Array.new(type: :uint8)`.
 
 When you have
 
 ```ruby
-obj = BinData::Array.new(:type => :uint8, :initial_length => 10)
+obj = BinData::Array.new(type: :uint8, initial_length: 10)
 ```
 
 you can replace it with the following for increased performance.
 
 ```ruby
-obj = BinData::Uint8Array.new(:initial_length => 10)
+obj = BinData::Uint8Array.new(initial_length: 10)
 ```
 
 ## Choices
@@ -166,15 +167,15 @@ usually clearer and is prefered.
 
 ```ruby
 class MyInt16 < BinData::Record
-  uint8  :e, :check_value => lambda { value == 0 or value == 1 }
-  choice :int, :selection => :e,
-               :choices => {0 => :int16be, 1 => :int16le}
+  uint8  :e, check_value: -> { value == 0 or value == 1 }
+  choice :int, selection: :e,
+               choices: {0 => :int16be, 1 => :int16le}
 end
               -vs-
 
 class MyInt16 < BinData::Record
-  uint8  :e, :check_value => lambda { value == 0 or value == 1 }
-  choice :int, :selection => :e do
+  uint8  :e, check_value: -> { value == 0 or value == 1 }
+  choice :int, selection: :e do
     int16be 0
     int16le 1
   end
@@ -191,8 +192,8 @@ class BigLittleInt16 < BinData::Choice
 end
 
 class MyInt16 < BinData::Record
-  uint8  :e, :check_value => lambda { value == 0 or value == 1 }
-  big_little_int_16 :int, :selection => :e
+  uint8  :e, check_value: -> { value == 0 or value == 1 }
+  big_little_int_16 :int, selection: :e
 end
 ```
 
@@ -200,7 +201,7 @@ The general form of the choice is
 
 ```ruby
 class MyRecord < BinData::Record
-  choice :name, :selection => lambda { ... } do
+  choice :name, selection: -> { ... } do
     type key, :param1 => "foo", :param2 => "bar" ... # option 1
     type key, :param1 => "foo", :param2 => "bar" ... # option 2
   end
@@ -241,21 +242,21 @@ current selection whenever the selection changes.  Default is
 Examples
 
 ```ruby
-type1 = [:string, {:value => "Type1"}]
-type2 = [:string, {:value => "Type2"}]
+type1 = [:string, {value: "Type1"}]
+type2 = [:string, {value: "Type2"}]
 
 choices = {5 => type1, 17 => type2}
-obj = BinData::Choice.new(:choices => choices, :selection => 5)
+obj = BinData::Choice.new(choices: choices, selection: 5)
 obj # => "Type1"
 
 choices = [ type1, type2 ]
-obj = BinData::Choice.new(:choices => choices, :selection => 1)
+obj = BinData::Choice.new(choices: choices, selection: 1)
 obj # => "Type2"
 
 class MyNumber < BinData::Record
   int8 :is_big_endian
-  choice :data, :selection => lambda { is_big_endian != 0 },
-                :copy_on_change => true do
+  choice :data, selection: -> { is_big_endian != 0 },
+                copy_on_change: true do
     int32le false
     int32be true
   end
@@ -280,8 +281,8 @@ is big endian.  This can be concisely written as:
 ```ruby
 class MyNumber < BinData::Record
   int8 :is_big_endian
-  choice :data, :selection => :is_big_endian,
-                :copy_on_change => true do
+  choice :data, selection: :is_big_endian,
+                copy_on_change: true do
     int32le 0          # zero is little endian
     int32be :default   # anything else is big endian
   end
