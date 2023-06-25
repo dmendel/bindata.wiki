@@ -1,5 +1,6 @@
 ### Navigation
 
+* [Table of Contents](Home)
 * [Prev (Advanced IO)](AdvancedIO)
     * [How do I use string encodings with BinData?](#how-do-i-use-string-encodings-with-bindata)
     * [How do I speed up initialization?](#how-do-i-speed-up-initialization)
