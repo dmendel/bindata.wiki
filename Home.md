@@ -40,7 +40,7 @@ There is a better way.
 class Rectangle < BinData::Record
   endian :little
   uint16 :len
-  string :name, :read_length => :len
+  string :name, read_length: :len
   uint32 :width
   uint32 :height
 end

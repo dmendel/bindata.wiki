@@ -1,7 +1,8 @@
 ### Navigation
 
-* [Prev](Installation)
-* [Next](Records)
+* [Table of Contents](Home)
+* [Prev (Installation)](Installation)
+* [Next (Records)](Records)
 
 -----------------------------------------------------------
 ## Quick Start
@@ -26,12 +27,14 @@ class MyFancyFormat < BinData::Record
 end
 ```
 
+### Creating a Record
+
 Start by subclassing [`BinData::Record`](Records).
 
 Add fields for each attribute of the file format.
 
 Most fields will be [primitive types (numbers and strings)](PrimitiveTypes).
 
-You will also use [compound types such as arrays or choices](CompoundTypes).
+You will also use compound types such as [arrays](CompoundTypes#Arrays), [nested records](Record#nested-records) or [choices](CompoundTypes#Choices).
 
 Once you're created your new subclass, there are [common operations](CommonOperations) to perform.

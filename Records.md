@@ -1,26 +1,28 @@
 ### Navigation
 
-* [Prev](QuickStart)
+* [Table of Contents](Home)
+* [Prev (Quick Start)](QuickStart)
     * [Dependencies between fields](#dependencies-between-fields)
     * [Specifying default endian](#specifying-default-endian)
     * [Nested records](#nested-records)
     * [Optional fields](#optional-fields)
     * [Aligned fields](#aligned-fields)
     * [Virtual fields](#virtual-fields)
-* [Next](PrimitiveTypes)
+* [Next (Primitive Types)](PrimitiveTypes)
 
 -----------------------------------------------------------
 ## Records
 
-The general format of a BinData record declaration is a class containing
-one or more fields.
+A BinData record declaration is a class containing one or more fields.
 
 ```ruby
 class MyName < BinData::Record
-  type field_name, :param1 => "foo", :param2 => bar, ...
+  type field_name, param1: "foo", param2: bar, ...
   ...
 end
 ```
+
+Each field has:
 
 `type`
 :   is the name of a supplied type (e.g. `uint32be`, `string`, `array`)
@@ -40,9 +42,9 @@ This means that any parameter value must not have side effects.
 
 Here are some examples of legal values for parameters.
 
-*   `:param => 5`
-*   `:param => lambda { foo + 2 }`
-*   `:param => :bar`
+*   `param: 5`
+*   `param: -> { foo + 2 }`
+*   `param: :bar`
 
 The simplest case is when the value is a literal value, such as `5`.
 
@@ -52,7 +54,7 @@ the parent is an instance of `MyName`.
 
 If the value is a symbol, it is taken as syntactic sugar for a lambda
 containing the value of the symbol.
-e.g `:param => :bar` is equivalent to `:param => lambda { bar }`
+e.g `param: :bar` is equivalent to `param: -> { bar }`
 
 ## Dependencies between fields
 
@@ -80,8 +82,8 @@ Here's how we'd implement the same example with BinData.
 
 ```ruby
 class PascalString < BinData::Record
-  uint8  :len,  :value => lambda { data.length }
-  string :data, :read_length => :len
+  uint8  :len,  value: -> { data.length }
+  string :data, read_length: :len
 end
 
 # reading
@@ -103,7 +105,7 @@ writing separately.
 ```ruby
 class PascalStringReader < BinData::Record
   uint8  :len
-  string :data, :read_length => :len
+  string :data, read_length: :len
 end
 ```
 
@@ -111,12 +113,12 @@ This states that when reading the string, the initial length of the
 string (and hence the number of bytes to read) is determined by the
 value of the `len` field.
 
-Note that `:read_length => :len` is syntactic sugar for
-`:read_length => lambda { len }`, as described previously.
+Note that `read_length: :len` is syntactic sugar for
+`read_length: -> { len }`, as described previously.
 
 ```ruby
 class PascalStringWriter < BinData::Record
-  uint8  :len, :value => lambda { data.length }
+  uint8  :len, value: -> { data.length }
   string :data
 end
 ```
@@ -145,7 +147,7 @@ class A < BinData::Record
   int16le  :c  # <-- Note little endian!
   int32be  :d
   float_be :e
-  array    :f, :type => :uint32be
+  array    :f, type: :uint32be
 end
 ```
 
@@ -162,7 +164,7 @@ class A < BinData::Record
   int16le :c   # <-- Note how this little endian now stands out
   int32   :d
   float   :e
-  array   :f, :type => :uint32
+  array   :f, type: :uint32
 end
 ```
 
@@ -232,7 +234,7 @@ class Coord < BinData::Record
   int16  :y
 end
 
-c = Coord.new(:endian => :big, :x => 1, :y => 2)
+c = Coord.new(endian: :big, x: 1, y: 2)
 c.to_binary_s #=> "\x00\x01\x00\x02"
 ```
 
@@ -243,7 +245,7 @@ a nested structure that can be used to imply a grouping of related data.
 
 ```ruby
 class LabeledCoord < BinData::Record
-  string :label, :length => 20
+  string :label, length: 20
 
   struct :coord do
     endian :little
@@ -253,8 +255,8 @@ class LabeledCoord < BinData::Record
   end
 end
 
-pos = LabeledCoord.new(:label => "red leader")
-pos.coord.assign(:x => 2.0, :y => 0, :z => -1.57)
+pos = LabeledCoord.new(label: "red leader")
+pos.coord.assign(x: 2.0, y: 0, z: -1.57)
 ```
 
 This nested structure can be put in its own class and reused.
@@ -269,7 +271,7 @@ class Coord < BinData::Record
 end
 
 class LabeledCoord < BinData::Record
-  string :label, :length => 20
+  string :label, length: 20
   coord  :coord
 end
 ```
@@ -284,7 +286,7 @@ decided by the `:onlyif` parameter.  If the value of this parameter is
 class RecordWithOptionalField < BinData::Record
   ...
   uint8  :comment_flag
-  string :comment, :length => 20, :onlyif => :has_comment?
+  string :comment, length: 20, onlyif: :has_comment?
 
   def has_comment?
     comment_flag.nonzero?
@@ -319,12 +321,12 @@ on the aligned byte boundary.
 ```ruby
 class RecordWithAlignedFields < BinData::Record
   endian :little
-  uint32 :a, :byte_align => 4
-  uint16 :b, :byte_align => 2
-  uint32 :c, :byte_align => 4
+  uint32 :a, byte_align: 4
+  uint16 :b, byte_align: 2
+  uint32 :c, byte_align: 4
   uint8  :d
-  uint16 :e, :byte_align => 2
-  uint32 :f, :byte_align => 4
+  uint16 :e, byte_align: 2
+  uint32 :f, byte_align: 4
 end
 
 r = RecordWithAlignedFields.new
@@ -372,7 +374,7 @@ class UnitCoord < BinData::Record
   endian :little
   double :x
   double :y
-  virtual :assert => lambda { (x**2 + y**2 - 1.0).abs < 0.000001 }
+  virtual assert: -> { (x**2 + y**2 - 1.0).abs < 0.000001 }
 end
 ```
 
@@ -387,9 +389,9 @@ class UnitCoord < BinData::Record
   endian :little
   double :x
   double :y
-  virtual :valid, :assert => lambda { (x**2 + y**2 - 1.0).abs < 0.000001 }
+  virtual :valid, assert: -> { (x**2 + y**2 - 1.0).abs < 0.000001 }
 end
 
-coord = UnitCoord.new(:x => 0.3, :y => 0.2)
+coord = UnitCoord.new(x: 0.3, y: 0.2)
 coord.valid.assert! #=> raises BinData::ValidityError: assertion failed for obj.valid
 ```

@@ -1,7 +1,7 @@
 ### Navigation
 
 * [Table of Contents](Home)
-* [Next](QuickStart)
+* [Next (Quick Start)](QuickStart)
 
 -----------------------------------------------------------
 You can install BinData via rubygems.
