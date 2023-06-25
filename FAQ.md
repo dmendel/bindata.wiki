@@ -1,12 +1,12 @@
 ### Navigation
 
-* [Prev](AdvancedTopics)
+* [Prev (Advanced IO)](AdvancedIO)
     * [How do I use string encodings with BinData?](#how-do-i-use-string-encodings-with-bindata)
     * [How do I speed up initialization?](#how-do-i-speed-up-initialization)
     * [How do I model this complex nested format?](#how-do-i-model-this-complex-nested-format)
     * [How do I seek around in the data stream?](#how-do-i-seek-around-in-the-data-stream)
     * [I use windows and I'm getting weird results](#i-use-windows-and-im-getting-weird-results)
-* [Next](Alternatives)
+* [Next (Alternatives)](Alternatives)
 
 ---------------------------------------------------------------------------
 ## How do I use string encodings with BinData?
@@ -102,5 +102,5 @@ on the data when reading or writing.  Ensure you open files in
 [binary mode](https://ruby-doc.org/core/File.html#class-File-label-Data+Mode)
 
 ---------------------------------------------------------------------------
-* [Prev](AdvancedTopics)
-* [Next](Alternatives)
+* [Prev (Advanced IO)](AdvancedIO)
+* [Next (Alternatives)](Alternatives)

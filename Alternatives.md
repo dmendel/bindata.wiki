@@ -1,7 +1,7 @@
 ### Navigation
 
 * [Table of Contents](Home)
-* [Prev (FAQ](FAQ)
+* [Prev (FAQ)](FAQ)
 
 ---------------------------------------------------------------------------
 
@@ -93,4 +93,4 @@ manipulation is all the functionality you require then this may be an
 alternative.
 
 ---------------------------------------------------------------------------
-* [Prev (FAQ](FAQ)
+* [Prev (FAQ)](FAQ)
