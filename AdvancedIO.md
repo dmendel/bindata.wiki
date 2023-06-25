@@ -76,21 +76,21 @@ encodings.  e.g.  Some data data is compressed or encrypted.
 ```ruby
 class XorTransform < BinData::IO::Transform
   def initialize(xor)
-	super()
-	@xor = xor
+    super()
+    @xor = xor
   end
 
   def read(n)
-	chain_read(n).bytes.map { |byte| (byte ^ @xor).chr }.join
+    chain_read(n).bytes.map { |byte| (byte ^ @xor).chr }.join
   end
 
   def write(data)
-	chain_write(data.bytes.map { |byte| (byte ^ @xor).chr }.join)
+    chain_write(data.bytes.map { |byte| (byte ^ @xor).chr }.join)
   end
 end
 
 obj = BinData::Section.new(transform: -> { XorTransform.new(0xff) },
-						   type: [:string, read_length: 5])
+                           type: [:string, read_length: 5])
 
 obj.read("\x97\x9A\x93\x93\x90") #=> "hello"
 ```
@@ -102,34 +102,34 @@ class ZlibTransform < BinData::IO::Transform
   transform_changes_stream_length!
 
   def initialize(read_length)
-	super()
-	@length = read_length
+    super()
+    @length = read_length
   end
 
   def read(n)
-	@read ||= Zlib::Inflate.inflate(chain_read(@length))
-	@read.slice!(0...n)
+    @read ||= Zlib::Inflate.inflate(chain_read(@length))
+    @read.slice!(0...n)
   end
 
   def write(data)
-	@write ||= create_empty_binary_string
-	@write << data
+    @write ||= create_empty_binary_string
+    @write << data
   end
 
   def after_read_transform
-	raise IOError, "didn't read all data" unless @read.empty?
+    raise IOError, "didn't read all data" unless @read.empty?
   end
 
   def after_write_transform
-	chain_write(Zlib::Deflate.deflate(@write))
+    chain_write(Zlib::Deflate.deflate(@write))
   end
 end
 
 class ZlibRecord < BinData::Record
   int32le :len, value: -> { s.num_bytes }
   section :s, transform: -> { ZlibTransform.new(len) } do
-	int32le :str_len, value: -> { str.length }
-	string :str, read_length: :str_len
+    int32le :str_len, value: -> { str.length }
+    string :str, read_length: :str_len
 
   end
 end
