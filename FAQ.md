@@ -100,3 +100,7 @@ See [Multi-pass I/O](AdvancedIO#multi-pass-io).
 Windows defaults to opening files in text mode, which performs translations
 on the data when reading or writing.  Ensure you open files in
 [binary mode](https://ruby-doc.org/core/File.html#class-File-label-Data+Mode)
+
+---------------------------------------------------------------------------
+* [Prev](AdvancedTopics)
+* [Next](Alternatives)

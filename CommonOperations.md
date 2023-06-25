@@ -212,3 +212,7 @@ obj.t2.b.rel_offset #=> 1
 
 Returns a human readable representation of this object.  This is a
 shortcut to `#snapshot.inspect`.
+
+---------------------------------------------------------------------------
+* [Prev (Compound Types)](CompoundTypes)
+* [Next (Advanced Topics)](AdvancedTopics)

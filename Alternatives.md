@@ -89,3 +89,6 @@ length from an octet stream.
 The extraction code is written in `C`, so if speed is important and bit
 manipulation is all the functionality you require then this may be an
 alternative.
+
+---------------------------------------------------------------------------
+* [Prev (FAQ](FAQ)

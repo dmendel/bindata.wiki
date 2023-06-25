@@ -319,3 +319,7 @@ end
 obj = PackedRecord.read("\xff" * 10)
 obj.to_binary_s #=> "\377\377\377\377\377"
 ```
+
+---------------------------------------------------------------------------
+* [Prev (Common Operations)](CommonOperations)
+* [Next (Advanced IO)](AdvancedIO)

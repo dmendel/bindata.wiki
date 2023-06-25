@@ -394,3 +394,7 @@ end
 coord = UnitCoord.new(x: 0.3, y: 0.2)
 coord.valid.assert! #=> raises BinData::ValidityError: assertion failed for obj.valid
 ```
+
+-----------------------------------------------------------
+* [Prev (Quick Start)](QuickStart)
+* [Next (Primitive Types)](PrimitiveTypes)

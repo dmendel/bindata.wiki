@@ -242,3 +242,8 @@ Note that `#num_bytes` may behave unexpectedly when using `delayed_io`.  It
 will behave as normal when using the `auto_call_delayed_io` keyword.  When not
 using this keyword `#num_bytes` will only return the number of bytes for a
 single pass as the number of passes hasn't be specified yet.
+
+---------------------------------------------------------------------------
+* [Prev (Advanced Topics)](AdvancedTopics)
+* [Next (FAQ)](FAQ)
+

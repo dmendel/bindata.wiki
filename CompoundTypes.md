@@ -1,12 +1,6 @@
 ### Navigation
 
 * [Table of Contents](Home)
-* [Prev (Primitive Types)](PrimitiveTypes)
-    * [Arrays](#arrays)
-    * [Choices](#choices)
-* [Next (Common Operations)](CommonOperations)
-
----------------------------------------------------------------------------
 Compound types contain more that a single value.  These types are
 [Records](Records), [Arrays](#arrays) and [Choices](#choices).
 
@@ -288,3 +282,7 @@ class MyNumber < BinData::Record
   end
 end
 ```
+
+---------------------------------------------------------------------------
+* [Prev (Primitive Types)](PrimitiveTypes)
+* [Next (Common Operations)](CommonOperations)

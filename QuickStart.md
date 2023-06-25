@@ -72,3 +72,7 @@ obj.comment = "this is my comment"
 obj.data = [2, 4, 6]
 obj.to_binary_s #=> "this is my comment\x00\x03\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x06"
 ```
+
+-----------------------------------------------------------
+* [Prev (Installation)](Installation)
+* [Next (Records)](Records)

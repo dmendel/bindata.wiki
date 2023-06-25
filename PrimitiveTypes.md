@@ -553,3 +553,7 @@ class BigInteger < BinData::BasePrimitive
   end
 end
 ```
+
+-----------------------------------------------------------
+* [Prev (Records)](Records)
+* [Next (CompoundTypes)](CompoundTypes)
