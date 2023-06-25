@@ -18,6 +18,8 @@ binary data.
 If you only want to parse (not modify or write), then Kaitai Struct
 has a large library of binary formats pre-defined.
 
+---------------------------------------------------------------------------
+
 ### [Kaitai Struct](http://kaitai.io/)
 
 This is the only real alternative to BinData.  It supports reading (not
