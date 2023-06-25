@@ -30,11 +30,45 @@ end
 ### Creating a Record
 
 Start by subclassing [`BinData::Record`](Records).
+```ruby
+class MyFancyFormat < BinData::Record
+end
+```
 
 Add fields for each attribute of the file format.
+```ruby
+class MyFancyFormat < BinData::Record
+  stringz :comment
+end
+```
 
 Most fields will be [primitive types (numbers and strings)](PrimitiveTypes).
+```ruby
+class MyFancyFormat < BinData::Record
+  stringz :comment
+  uint8   :len
+end
+```
 
 You will also use compound types such as [arrays](CompoundTypes#Arrays), [nested records](Records#nested-records) or [choices](CompoundTypes#Choices).
+```ruby
+class MyFancyFormat < BinData::Record
+  stringz :comment
+  uint8   :len
+  array   :data, type: :int32be, initial_length: :len
+end
+```
 
 Once you're created your new subclass, there are [common operations](CommonOperations) to perform.
+```ruby
+class MyFancyFormat < BinData::Record
+  stringz :comment
+  uint8   :len
+  array   :data, type: :int32be, initial_length: :len
+end
+
+obj = MyFancyFormat.new
+obj.comment = "this is my comment"
+obj.data = [5, 10, 15]
+puts obj.to_binary_s
+```

@@ -167,14 +167,14 @@ usually clearer and is prefered.
 
 ```ruby
 class MyInt16 < BinData::Record
-  uint8  :e, check_value: -> { value == 0 or value == 1 }
+  uint8  :e, assert: -> { value == 0 || value == 1 }
   choice :int, selection: :e,
                choices: {0 => :int16be, 1 => :int16le}
 end
               -vs-
 
 class MyInt16 < BinData::Record
-  uint8  :e, check_value: -> { value == 0 or value == 1 }
+  uint8  :e, assert: -> { value == 0 || value == 1 }
   choice :int, selection: :e do
     int16be 0
     int16le 1
@@ -192,7 +192,7 @@ class BigLittleInt16 < BinData::Choice
 end
 
 class MyInt16 < BinData::Record
-  uint8  :e, check_value: -> { value == 0 or value == 1 }
+  uint8  :e, assert: -> { value == 0 || value == 1 }
   big_little_int_16 :int, selection: :e
 end
 ```
@@ -202,8 +202,8 @@ The general form of the choice is
 ```ruby
 class MyRecord < BinData::Record
   choice :name, selection: -> { ... } do
-    type key, :param1 => "foo", :param2 => "bar" ... # option 1
-    type key, :param1 => "foo", :param2 => "bar" ... # option 2
+    type key, param1: "foo", param2: "bar" ... # option 1
+    type key, param1: "foo", param2: "bar" ... # option 2
   end
 end
 ```

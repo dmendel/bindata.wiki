@@ -1,11 +1,12 @@
 ### Navigation
 
-* [Prev](AdvancedTopics)
+* [Table of Contents](Home)
+* [Prev (Advanced Topics)](AdvancedTopics)
     * [Buffers](#buffers)
     * [Skipping over unused data](#skipping-over-unused-data)
     * [Determining stream length](#determining-stream-length)
     * [Multi-pass I/O](#multi-pass-io)
-* [Next](FAQ)
+* [Next (FAQ)](FAQ)
 
 ---------------------------------------------------------------------------
 
@@ -24,10 +25,10 @@ class MyRecord < BinData::Record
 
   struct :one_hundred_bytes do
     uint8  :a
-    string :b, :length => 10
+    string :b, length: 10
     uint16 :c
     ...
-    string :padding, :length => lambda { 100 - padding.rel_offset }
+    string :padding, length: -> { 100 - padding.rel_offset }
   end
 end
 ```
@@ -38,9 +39,9 @@ Using a buffer removes the need to calculate this padding.
 class MyRecord < BinData::Record
   endian :little
 
-  buffer :one_hundred_bytes, :length => 100 do
+  buffer :one_hundred_bytes, length: 100 do
     uint8  :a
-    string :b, :length => 10
+    string :b, length: 10
     uint16 :c
     ...
   end
@@ -59,8 +60,8 @@ rather than number of elements.
 ```ruby
 class StringTable < BinData::Record
   uint16le :table_size_in_bytes
-  buffer :strings, :length => :table_size_in_bytes do
-    array :type => :stringz, :read_until => :eof
+  buffer :strings, length: :table_size_in_bytes do
+    array type: :stringz, read_until: :eof
   end
 end
 ```
@@ -74,8 +75,8 @@ stream.  One way of accessing this useful data is:
 
 ```ruby
 class MyData < BinData::Record
-  string :length => 10 * 1024 * 1024
-  string :data, :length => 50
+  string length: 10 * 1024 * 1024
+  string :data, length: 50
 end
 ```
 
@@ -90,8 +91,8 @@ data and won't consume space in memory.  When writing it will write
 
 ```ruby
 class MyData < BinData::Record
-  skip :length => 10 * 1024 * 1024
-  string :data, :length => 50
+  skip length: 10 * 1024 * 1024
+  string :data, length: 50
 end
 ```
 
@@ -110,14 +111,14 @@ class MyData < BinData::Record
 
   # skip to 'ST' followed by int16 between 10 and 1000
   skip do
-    string :read_length => 2, :assert => "ST"
-    uint16 :assert => lambda { [10..1000].include? value }
+    string read_length: 2, assert: "ST"
+    uint16 assert: -> { [10..1000].include? value }
   end
 
   # we are now aligned
-  string :sig, :read_length => 2
+  string :sig, read_length: 2
   uint16 :count
-  array  :my_data, :length => :count
+  array  :my_data, length: :count
   ...
 end
 ```
@@ -136,7 +137,7 @@ not specified but is implied by the file length.
 ```ruby
 class StringWithChecksum < BinData::Record
   count_bytes_remaining :bytes_remaining
-  string :the_string, :read_length => lambda { bytes_remaining - 2 }
+  string :the_string, read_length: -> { bytes_remaining - 2 }
   int16le :checksum
 end
 ```
@@ -163,18 +164,18 @@ is provided for easy lookup.
 
 ```ruby
 class Person < BinData::Record
-  uint8  :name_len, :value => lambda { name.length }
-  string :name,     :read_length => :name_len
+  uint8  :name_len, value: -> { name.length }
+  string :name,     read_length: :name_len
   uint8  :age
 end
 
 class Directory < BinData::Record
   endian :little
   uint32 :num_entries
-  array  :offsets, :type => :uint32, :initial_length => :num_entries
+  array  :offsets, type: :uint32, initial_length: :num_entries
 
-  array  :people, :initial_length => :num_entries do
-    delayed_io :type => :person, :read_abs_offset => lambda { offsets[index] }
+  array  :people, initial_length: :num_entries do
+    delayed_io type: :person, read_abs_offset: -> { offsets[index] }
   end
 end
 ```
@@ -196,7 +197,7 @@ d.offsets.num_bytes #=> 800
 d.people.length     #=> 200
 d.people.num_bytes  #=>   0
 
-d.people[50]        #=> { :name_len => 0, :name => "", :age => 0 }
+d.people[50]        #=> { name_len: 0, name: "", age: 0 }
 ```
 
 The person data won't be read until explicitly requested.
@@ -204,14 +205,14 @@ The person data won't be read until explicitly requested.
 ```ruby
 d = Directory.read(io)
 d.people[50].read_now!
-d.people[50] #=> { :name_len => 13, :name => "Charlie Brown", :age => 8 }
+d.people[50] #=> { name_len: 13, name: "Charlie Brown", age: 8 }
 ```
 
 To request all entries we could read like this:
 
 ```ruby
 d = Directory.read(io) { |obj| obj.people.each { |per| per.read_now! } }
-d.people[50] #=> { :name_len => 13, :name => "Charlie Brown", :age => 8 }
+d.people[50] #=> { name_len: 13, name: "Charlie Brown", age: 8 }
 ```
 
 However, if we want BinData to perform the multiple passes for us
@@ -223,15 +224,15 @@ class Directory < BinData::Record
 
   endian :little
   uint32 :num_entries
-  array  :offsets, :type => :uint32, :initial_length => :num_entries
+  array  :offsets, type: :uint32, initial_length: :num_entries
 
-  array  :people, :initial_length => :num_entries do
-    delayed_io :type => :person, :read_abs_offset => lambda { offsets[index] }
+  array  :people, initial_length: :num_entries do
+    delayed_io type: :person, read_abs_offset: -> { offsets[index] }
   end
 end
 
 d = Directory.read(io)
-d.people[50] #=> { :name_len => 13, :name => "Charlie Brown", :age => 8 }
+d.people[50] #=> { name_len: 13, name: "Charlie Brown", age: 8 }
 ```
 
 Multi-pass writing is similar in that writing is not performed until

@@ -1,11 +1,12 @@
 ### Navigation
 
-* [Prev](CompoundTypes)
+* [Table of Contents](Home)
+* [Prev (Compound Types)](CompoundTypes)
     * [Instantiation](#instantiation)
     * [Reading and writing](#reading-and-writing)
     * [Manipulating](#manipulating)
     * [Inspecting](#inspecting)
-* [Next](AdvancedTopics)
+* [Next (Advanced Topics)](AdvancedTopics)
 
 ---------------------------------------------------------------------------
 
@@ -111,7 +112,7 @@ format as produced by `#snapshot`, or it can be a compatible data
 object.
 
 ```ruby
-arr = BinData::Array.new(:type => :uint8)
+arr = BinData::Array.new(type: :uint8)
 arr.assign([1, 2, 3, 4])
 arr.snapshot #=> [1, 2, 3, 4]
 ```
@@ -121,7 +122,7 @@ arr.snapshot #=> [1, 2, 3, 4]
 Resets this object to its initial state.
 
 ```ruby
-obj = BinData::Int32be.new(:initial_value => 42)
+obj = BinData::Int32be.new(initial_value: 42)
 obj.assign(50)
 obj.clear
 obj #=> 42
@@ -132,7 +133,7 @@ obj #=> 42
 Returns whether this object is in its initial state.
 
 ```ruby
-arr = BinData::Array.new(:type => :uint16be, :initial_length => 5)
+arr = BinData::Array.new(type: :uint16be, initial_length: 5)
 arr[3] = 42
 arr.clear? #=> false
 
@@ -148,7 +149,7 @@ Returns the number of bytes required for the binary data
 representation of this object.
 
 ```ruby
-arr = BinData::Array.new(:type => :uint16be, :initial_length => 5)
+arr = BinData::Array.new(type: :uint16be, initial_length: 5)
 arr[0].num_bytes #=> 2
 arr.num_bytes #=> 10
 ```
@@ -176,7 +177,7 @@ structure it is contained within.
 
 ```ruby
 class Tuple < BinData::Record
-  string :name, :length => 10
+  string :name, length: 10
   int8 :a
   int8 :b
 end

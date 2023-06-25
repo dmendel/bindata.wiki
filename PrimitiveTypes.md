@@ -10,8 +10,8 @@
 -----------------------------------------------------------
 ## Primitive Types
 
-BinData supports the most commonly used primitive types that
-are used when working with binary data.  Namely:
+BinData supports the common primitive types that are used when working
+with binary data.  Namely:
 
 *   length based strings
 *   zero terminated strings
@@ -70,7 +70,7 @@ class IntList < BinData::Record
   array :data, type: :uint32be
 end
 
-list = IntList.new([1, 2, 3])
+list = IntList.new([42, 59, 71])
 list.len #=> 3
 ```
 
@@ -102,7 +102,7 @@ obj = BinData::Uint32be.new(asserted_value: 42)
 
 ## Numerics
 
-There are three kinds of numeric types that are supported by BinData.
+There are three kinds of numeric types that are supported by BinData.  Byte-based, bit-based and floating point.
 
 ### Byte based integers
 
@@ -271,10 +271,9 @@ Three of the fields have parameters.
 ## Strings
 
 BinData supports two types of strings - explicitly sized and zero terminated.
-Strings are treated internally as a sequence of 8bit bytes.  This is the
-same as strings in Ruby 1.8.  BinData fully supports Ruby 1.9/2.0 string
-encodings.  See this [FAQ
-entry](FAQ#im-using-ruby-19--how-do-i-use-string-encodings-with-bindata) for
+Strings are treated internally as a sequence of 8bit bytes.
+BinData supports string encodings.  See this [FAQ
+entry](FAQ#how-do-i-use-string-encodings-with-bindata) for
 details.
 
 ### Sized Strings

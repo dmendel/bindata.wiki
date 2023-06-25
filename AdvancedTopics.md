@@ -1,13 +1,14 @@
 ### Navigation
 
-* [Prev](CommonOperations)
+* [Table of Contents](Home)
+* [Prev (Common Operations)](CommonOperations)
     * [Namespaces](#namespaces)
     * [Debugging](#debugging)
     * [Parameterizing Types](#parameterizing-user-defined-types)
     * [Extending existing Types](#extending-existing-types)
     * [Dynamically creating Types](#dynamically-creating-types)
     * [Advanced Bitfields](#advanced-bitfields)
-* [Next](AdvancedIO)
+* [Next (Advanced IO)](AdvancedIO)
 
 ---------------------------------------------------------------------------
 
@@ -69,7 +70,7 @@ class A < BinData::Record
   int8  :a
   bit4  :b
   bit2  :c
-  array :d, :initial_length => 6, :type => :bit1
+  array :d, initial_length: 6, type: :bit1
 end
 
 BinData::trace_reading do
@@ -98,7 +99,7 @@ to the end of the stream.
 
 ```ruby
 class A < BinData::Record
-  string :a, :read_length => 5
+  string :a, read_length: 5
   rest   :rest
 end
 
@@ -118,9 +119,9 @@ what they are currently interested in.
 ```ruby
 class Testing < BinData::Record
   hide :a, :b
-  string :a, :read_length => 10
-  string :b, :read_length => 10
-  string :c, :read_length => 10
+  string :a, read_length: 10
+  string :b, read_length: 10
+  string :c, read_length: 10
 end
 
 obj = Testing.read(("a" * 10) + ("b" * 10) + ("c" * 10))
@@ -144,8 +145,8 @@ type.
 class Polygon < BinData::Record
   mandatory_parameter :num_vertices
 
-  uint8 :num, :value => lambda { vertices.length }
-  array :vertices, :initial_length => :num_vertices do
+  uint8 :num, value: -> { vertices.length }
+  array :vertices, initial_length: :num_vertices do
     int8 :x
     int8 :y
   end
@@ -154,7 +155,7 @@ end
 triangle = Polygon.new
     #=> raises ArgumentError: parameter 'num_vertices' must be specified in Polygon
 
-triangle = Polygon.new(:num_vertices => 3)
+triangle = Polygon.new(num_vertices: 3)
 triangle.snapshot #=> {"num" => 3, "vertices" =>
                          [{"x"=>0, "y"=>0}, {"x"=>0, "y"=>0}, {"x"=>0, "y"=>0}]}
 ```
@@ -166,13 +167,13 @@ that may be overridden when an instance of the type is created.
 
 ```ruby
 class Phrase < BinData::Primitive
-  default_parameter :number => "three"
-  default_parameter :adjective => "blind"
-  default_parameter :noun => "mice"
+  default_parameter number: "three"
+  default_parameter adjective: "blind"
+  default_parameter noun: "mice"
 
-  stringz :a, :initial_value => :number
-  stringz :b, :initial_value => :adjective
-  stringz :c, :initial_value => :noun
+  stringz :a, initial_value: :number
+  stringz :b, initial_value: :adjective
+  stringz :c, initial_value: :noun
 
   def get; "#{a} #{b} #{c}"; end
   def set(v)
@@ -182,7 +183,7 @@ class Phrase < BinData::Primitive
   end
 end
 
-obj = Phrase.new(:number => "two", :adjective => "deaf")
+obj = Phrase.new(number: "two", adjective: "deaf")
 obj.to_s #=> "two deaf mice"
 ```
 
@@ -201,7 +202,7 @@ array has a preferred initial length.
 
 ```ruby
 class IntArray < BinData::Array
-  default_parameters :type => :uint16be, :initial_length => 5
+  default_parameters type: :uint16be, initial_length: 5
 end
 
 arr = IntArray.new
@@ -211,7 +212,7 @@ arr.size #=> 5
 The initial length can be overridden at initialisation time.
 
 ```ruby
-arr = IntArray.new(:initial_length => 8)
+arr = IntArray.new(initial_length: 8)
 arr.size #=> 8
 ```
 
@@ -220,7 +221,7 @@ We can also use the block form syntax:
 ```ruby
 class IntArray < BinData::Array
   endian :big
-  default_parameter :initial_length => 5
+  default_parameter initial_length: 5
 
   uint16
 end
@@ -234,11 +235,11 @@ this type, you can give it a name.
 
 ```ruby
 # Dynamically create my_new_type
-BinData::Struct.new(:name => :my_new_type,
-                    :fields => [ [:int8, :a], [:int8, :b] ])
+BinData::Struct.new(name: :my_new_type,
+                    fields: [ [:int8, :a], [:int8, :b] ])
 
 # Create an array of these types
-array = BinData::Array.new(:type => :my_new_type)
+array = BinData::Array.new(type: :my_new_type)
 ```
 
 ## Advanced Bitfields
@@ -284,7 +285,7 @@ the bit stream.
 ```ruby
 class PackedRecord < BinData::Record
   bit4     :a
-  string   :b, :length => 2  # note: byte-aligned
+  string   :b, length: 2  # note: byte-aligned
   bit1     :c
   int16le  :d                # note: byte-aligned
   bit3     :e
@@ -309,7 +310,7 @@ end
 
 class PackedRecord < BinData::Record
   bit4        :a
-  bit_string  :b, :length => 2
+  bit_string  :b, length: 2
   bit1        :c
   bit_int16le :d
   bit3        :e
