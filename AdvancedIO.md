@@ -132,10 +132,10 @@ class ZlibTransform < BinData::IO::Transform
 end
 
 class ZlibRecord < BinData::Record
-  int32le :len, value: -> { s.num_bytes }
-  section :s, transform: -> { ZlibTransform.new(len) } do
-    int32le :str_len, value: -> { str.length }
-    string :str, read_length: :str_len
+  int32le :section_len, value: -> { s.num_bytes }
+  section :s, transform: -> { ZlibTransform.new(section_len) } do
+    int32le :len, value: -> { str.length }
+    string :str, read_length: :len
   end
 end
 
