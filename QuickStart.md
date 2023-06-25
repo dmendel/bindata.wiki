@@ -50,7 +50,7 @@ class MyFancyFormat < BinData::Record
 end
 ```
 
-You will also use compound types such as [arrays](CompoundTypes#Arrays), [nested records](Records#nested-records) or [choices](CompoundTypes#Choices).
+You will also use compound types such as [arrays](CompoundTypes#Arrays), [nested records](Records#nested-records) or [choices](CompoundTypes#Choices), as well as [dependent fields](Records#dependencies-between-fields).
 ```ruby
 class MyFancyFormat < BinData::Record
   stringz :comment
