@@ -35,7 +35,7 @@ class MyFancyFormat < BinData::Record
 end
 ```
 
-Add fields for each attribute of the file format.
+Begin to add fields for each attribute of the file format.
 ```ruby
 class MyFancyFormat < BinData::Record
   stringz :comment
@@ -50,7 +50,7 @@ class MyFancyFormat < BinData::Record
 end
 ```
 
-You will also use compound types such as [arrays](CompoundTypes#Arrays), [nested records](Records#nested-records) or [choices](CompoundTypes#Choices), as well as [dependent fields](Records#dependencies-between-fields).
+You will also use compound types such as [arrays](CompoundTypes#Arrays), [nested records](Records#nested-records) or [choices](CompoundTypes#Choices), as well as parameters specifying [dependent fields](Records#dependencies-between-fields).
 ```ruby
 class MyFancyFormat < BinData::Record
   stringz :comment
@@ -69,6 +69,6 @@ end
 
 obj = MyFancyFormat.new
 obj.comment = "this is my comment"
-obj.data = [5, 10, 15]
-puts obj.to_binary_s
+obj.data = [2, 4, 6]
+obj.to_binary_s #=> "this is my comment\x00\x00\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x06"
 ```
