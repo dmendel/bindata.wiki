@@ -35,6 +35,6 @@ Add fields for each attribute of the file format.
 
 Most fields will be [primitive types (numbers and strings)](PrimitiveTypes).
 
-You will also use compound types such as [arrays](CompoundTypes#Arrays), [nested records](Record#nested-records) or [choices](CompoundTypes#Choices).
+You will also use compound types such as [arrays](CompoundTypes#Arrays), [nested records](Records#nested-records) or [choices](CompoundTypes#Choices).
 
 Once you're created your new subclass, there are [common operations](CommonOperations) to perform.

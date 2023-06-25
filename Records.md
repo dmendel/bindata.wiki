@@ -17,7 +17,7 @@ A BinData record declaration is a class containing one or more fields.
 
 ```ruby
 class MyName < BinData::Record
-  type field_name, param1: "foo", param2: bar, ...
+  type :field_name, param1: "foo", param2: bar, ...
   ...
 end
 ```
@@ -25,35 +25,34 @@ end
 Each field has:
 
 `type`
-:   is the name of a supplied type (e.g. `uint32be`, `string`, `array`)
+:   the name of a builtin type (e.g. `uint32be`, `string`, `array`)
     or a user defined type.  For user defined types, the class name is
     converted from `CamelCase` to lowercased `underscore_style`.
 
 `field_name`
-:   is the name by which you can access the field.  Use a `Symbol` for
-    the name.  If the name is omitted then this particular field
-    is anonymous.  An anonymous field is still read and written, but
-    will not appear in `#snapshot`.
+:   the name to access the field.  Must be a `Symbol`.
+    If omitted, then this field is anonymous. An anonymous field is 
+    still read and written, but will not appear in `#snapshot`.
 
-Each field may have optional *parameters* for how to process the data.
+Fields may have optional *parameters*.
 The parameters are passed as a `Hash` with `Symbols` for keys.
 Parameters are designed to be lazily evaluated, possibly multiple times.
 This means that any parameter value must not have side effects.
 
-Here are some examples of legal values for parameters.
+Examples of legal values for parameters are:
 
 *   `param: 5`
 *   `param: -> { foo + 2 }`
 *   `param: :bar`
 
-The simplest case is when the value is a literal value, such as `5`.
+Most parameters will have literal values, such as `5`.
 
 If the value is not a literal, it is expected to be a lambda.  The
 lambda will be evaluated in the context of the parent.  In this case
 the parent is an instance of `MyName`.
 
-If the value is a symbol, it is taken as syntactic sugar for a lambda
-containing the value of the symbol.
+A symbol is taken as syntactic sugar for a lambda containing the
+value of the symbol.
 e.g `param: :bar` is equivalent to `param: -> { bar }`
 
 ## Dependencies between fields

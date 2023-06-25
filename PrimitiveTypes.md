@@ -1,15 +1,16 @@
 ### Navigation
 
-* [Prev](Records)
+* [Table of Contents](Home)
+* [Prev (Records)](Records)
     * [Numerics](#numerics)
     * [Strings](#strings)
     * [User-defined Primitive Types](#user-defined-primitive-types)
-* [Next](CompoundTypes)
+* [Next (CompoundTypes)](CompoundTypes)
 
 -----------------------------------------------------------
 ## Primitive Types
 
-BinData provides support for the most commonly used primitive types that
+BinData supports the most commonly used primitive types that
 are used when working with binary data.  Namely:
 
 *   length based strings
