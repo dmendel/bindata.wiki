@@ -1,8 +1,8 @@
 ### Navigation
 
-* [Prev](Overview)
-    * [Specifying default endian](#specifying-default-endian)
+* [Prev](QuickStart)
     * [Dependencies between fields](#dependencies-between-fields)
+    * [Specifying default endian](#specifying-default-endian)
     * [Nested records](#nested-records)
     * [Optional fields](#optional-fields)
     * [Aligned fields](#aligned-fields)
@@ -53,6 +53,83 @@ the parent is an instance of `MyName`.
 If the value is a symbol, it is taken as syntactic sugar for a lambda
 containing the value of the symbol.
 e.g `:param => :bar` is equivalent to `:param => lambda { bar }`
+
+## Dependencies between fields
+
+A common occurence in binary file formats is one field depending upon
+the value of another.  e.g. A string preceded by its length.
+
+As an example, let's assume a Pascal style string where the byte
+preceding the string contains the string's length.
+
+```ruby
+# reading
+io = File.open(...)
+len = io.getc
+str = io.read(len)
+puts "string is " + str
+
+# writing
+io = File.open(...)
+str = "this is a string"
+io.putc(str.length)
+io.write(str)
+```
+
+Here's how we'd implement the same example with BinData.
+
+```ruby
+class PascalString < BinData::Record
+  uint8  :len,  :value => lambda { data.length }
+  string :data, :read_length => :len
+end
+
+# reading
+io = File.open(...)
+ps = PascalString.new
+ps.read(io)
+puts "string is " + ps.data
+
+# writing
+io = File.open(...)
+ps = PascalString.new
+ps.data = "this is a string"
+ps.write(io)
+```
+
+This syntax needs explaining.  Let's simplify by examining reading and
+writing separately.
+
+```ruby
+class PascalStringReader < BinData::Record
+  uint8  :len
+  string :data, :read_length => :len
+end
+```
+
+This states that when reading the string, the initial length of the
+string (and hence the number of bytes to read) is determined by the
+value of the `len` field.
+
+Note that `:read_length => :len` is syntactic sugar for
+`:read_length => lambda { len }`, as described previously.
+
+```ruby
+class PascalStringWriter < BinData::Record
+  uint8  :len, :value => lambda { data.length }
+  string :data
+end
+```
+
+This states that the value of `len` is always equal to the length of
+`data`.  `len` may not be manually modified.
+
+Combining these two definitions gives the definition for `PascalString`
+as previously defined.
+
+It is important to note with dependencies, that a field can only depend
+on one before it.  You can't have a string which has the characters
+first and the length afterwards.
 
 ## Specifying default endian
 
@@ -158,83 +235,6 @@ end
 c = Coord.new(:endian => :big, :x => 1, :y => 2)
 c.to_binary_s #=> "\x00\x01\x00\x02"
 ```
-
-## Dependencies between fields
-
-A common occurence in binary file formats is one field depending upon
-the value of another.  e.g. A string preceded by its length.
-
-As an example, let's assume a Pascal style string where the byte
-preceding the string contains the string's length.
-
-```ruby
-# reading
-io = File.open(...)
-len = io.getc
-str = io.read(len)
-puts "string is " + str
-
-# writing
-io = File.open(...)
-str = "this is a string"
-io.putc(str.length)
-io.write(str)
-```
-
-Here's how we'd implement the same example with BinData.
-
-```ruby
-class PascalString < BinData::Record
-  uint8  :len,  :value => lambda { data.length }
-  string :data, :read_length => :len
-end
-
-# reading
-io = File.open(...)
-ps = PascalString.new
-ps.read(io)
-puts "string is " + ps.data
-
-# writing
-io = File.open(...)
-ps = PascalString.new
-ps.data = "this is a string"
-ps.write(io)
-```
-
-This syntax needs explaining.  Let's simplify by examining reading and
-writing separately.
-
-```ruby
-class PascalStringReader < BinData::Record
-  uint8  :len
-  string :data, :read_length => :len
-end
-```
-
-This states that when reading the string, the initial length of the
-string (and hence the number of bytes to read) is determined by the
-value of the `len` field.
-
-Note that `:read_length => :len` is syntactic sugar for
-`:read_length => lambda { len }`, as described previously.
-
-```ruby
-class PascalStringWriter < BinData::Record
-  uint8  :len, :value => lambda { data.length }
-  string :data
-end
-```
-
-This states that the value of `len` is always equal to the length of
-`data`.  `len` may not be manually modified.
-
-Combining these two definitions gives the definition for `PascalString`
-as previously defined.
-
-It is important to note with dependencies, that a field can only depend
-on one before it.  You can't have a string which has the characters
-first and the length afterwards.
 
 ## Nested Records
 

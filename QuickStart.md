@@ -1,0 +1,37 @@
+### Navigation
+
+* [Prev](Installation)
+* [Next](Records)
+
+-----------------------------------------------------------
+## Quick Start
+
+Stop writing code like this.
+
+```ruby
+def read_fancy_format(io)
+  comment, len, rest = io.read.unpack("Z*Ca*")
+  data = rest.unpack("N#{len}")
+  {:comment => comment, :len => len, :data => *data}
+end
+```
+
+Instead, write code like this.
+
+```ruby
+class MyFancyFormat < BinData::Record
+  stringz :comment
+  uint8   :len
+  array   :data, type: :int32be, initial_length: :len
+end
+```
+
+Start by subclassing [`BinData::Record`](Records).
+
+Add fields for each attribute of the file format.
+
+Most fields will be [primitive types (numbers and strings)](PrimitiveTypes).
+
+You will also use [compound types such as arrays or choices](CompoundTypes).
+
+Once you're created your new subclass, there are [common operations](CommonOperations) to perform.

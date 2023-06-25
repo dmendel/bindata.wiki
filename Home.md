@@ -1,4 +1,4 @@
-# BinData - Parsing Binary Data in Ruby
+# BinData - Reading and Writing Binary Data in Ruby
 
 BinData provides a _declarative_ way to read and write structured binary data.
 
@@ -10,7 +10,7 @@ ruby's `#pack` and `#unpack` methods.
 ## Navigation
 
 * [Installation](wiki/Installation)
-* [Overview](wiki/Overview)
+* [QuickStart](wiki/QuickStart)
 * [Records](wiki/Records)
 * [Primitive Types](wiki/PrimitiveTypes)
 * [Compound Types](wiki/CompoundTypes)
@@ -32,7 +32,7 @@ width, height = io.read(8).unpack("VV")
 puts "Rectangle #{name} is #{width} x #{height}"
 ```
 
-It's ugly, violates DRY and feels like you're writing Perl, not Ruby.
+It's ugly, violates DRY and doesn't feel like Ruby.
 
 There is a better way.
 
@@ -60,4 +60,4 @@ data. Support for dependent and variable length fields is built in.
 
 BinData is released under the same license as Ruby.
 
-Copyright &copy; 2007 - 2015 [Dion Mendel](mailto:bindata@dm9.info)
+Copyright &copy; 2007 - 2023 [Dion Mendel](mailto:bindata@dm9.info)
