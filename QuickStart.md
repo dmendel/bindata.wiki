@@ -54,7 +54,7 @@ You will also use compound types such as [arrays](CompoundTypes#Arrays), [nested
 ```ruby
 class MyFancyFormat < BinData::Record
   stringz :comment
-  uint8   :len
+  uint8   :len, value: -> { data.length }
   array   :data, type: :int32be, initial_length: :len
 end
 ```
@@ -63,12 +63,12 @@ Once you're created your new subclass, there are [common operations](CommonOpera
 ```ruby
 class MyFancyFormat < BinData::Record
   stringz :comment
-  uint8   :len
+  uint8   :len, value: -> { data.length }
   array   :data, type: :int32be, initial_length: :len
 end
 
 obj = MyFancyFormat.new
 obj.comment = "this is my comment"
 obj.data = [2, 4, 6]
-obj.to_binary_s #=> "this is my comment\x00\x00\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x06"
+obj.to_binary_s #=> "this is my comment\x00\x03\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x06"
 ```
