@@ -71,8 +71,12 @@ end
 
 A Section is a layer on top of a stream that transforms the underlying
 data.  This allows BinData to process a stream that has multiple
-encodings.  e.g.  Some data data is compressed or encrypted.
+encodings, e.g. some data in the stream is compressed or encrypted.
 
+You will have to provide the transformation code yourself, but fortunately
+it is not difficult.
+
+Here is an example of a xor encrypted stream.
 ```ruby
 class XorTransform < BinData::IO::Transform
   def initialize(xor)
@@ -95,10 +99,12 @@ obj = BinData::Section.new(transform: -> { XorTransform.new(0xff) },
 obj.read("\x97\x9A\x93\x93\x90") #=> "hello"
 ```
 
+Here is an example of a stream that contains zlib compressed data.
 ```ruby
 require 'zlib'
 
 class ZlibTransform < BinData::IO::Transform
+  # this line is needed when implementing compression
   transform_changes_stream_length!
 
   def initialize(read_length)
@@ -130,12 +136,11 @@ class ZlibRecord < BinData::Record
   section :s, transform: -> { ZlibTransform.new(len) } do
     int32le :str_len, value: -> { str.length }
     string :str, read_length: :str_len
-
   end
 end
 
 obj = ZlibRecord.new
-obj.s.str = "highly compressable" * 100
+obj.s.str = "highly compressible" * 100
 obj.num_bytes #=> 51
 ```
 
