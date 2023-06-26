@@ -73,8 +73,27 @@ A Section is a layer on top of a stream that transforms the underlying
 data.  This allows BinData to process a stream that has multiple
 encodings, e.g. some data in the stream is compressed or encrypted.
 
-You will have to provide the transformation code yourself, but fortunately
-it is not difficult.
+There are several common transforms provided in +bindata/transform+.
+
+Here is an example of using the builtin zlib transform.
+```ruby
+require 'bindata/transform/zlib'
+
+class ZlibRecord < BinData::Record
+  int32le :section_len, value: -> { s.num_bytes }
+  section :s, transform: -> { BinData::Transform::Zlib.new(section_len) } do
+    int32le :len, value: -> { str.length }
+    string :str, read_length: :len
+  end
+end
+
+obj = ZlibRecord.new
+obj.s.str = "highly compressible" * 100
+obj.num_bytes #=> 51
+```
+
+If the required transform is not provided, then you will need to provide
+the transformation code yourself, but fortunately it is not difficult.
 
 Here is an example of a xor encrypted stream.
 ```ruby
@@ -97,51 +116,6 @@ obj = BinData::Section.new(transform: -> { XorTransform.new(0xff) },
                            type: [:string, read_length: 5])
 
 obj.read("\x97\x9A\x93\x93\x90") #=> "hello"
-```
-
-Here is an example of a stream that contains zlib compressed data.
-```ruby
-require 'zlib'
-
-class ZlibTransform < BinData::IO::Transform
-  # this line is needed when implementing compression
-  transform_changes_stream_length!
-
-  def initialize(read_length)
-    super()
-    @length = read_length
-  end
-
-  def read(n)
-    @read ||= Zlib::Inflate.inflate(chain_read(@length))
-    @read.slice!(0...n)
-  end
-
-  def write(data)
-    @write ||= create_empty_binary_string
-    @write << data
-  end
-
-  def after_read_transform
-    raise IOError, "didn't read all data" unless @read.empty?
-  end
-
-  def after_write_transform
-    chain_write(Zlib::Deflate.deflate(@write))
-  end
-end
-
-class ZlibRecord < BinData::Record
-  int32le :section_len, value: -> { s.num_bytes }
-  section :s, transform: -> { ZlibTransform.new(section_len) } do
-    int32le :len, value: -> { str.length }
-    string :str, read_length: :len
-  end
-end
-
-obj = ZlibRecord.new
-obj.s.str = "highly compressible" * 100
-obj.num_bytes #=> 51
 ```
 
 
