@@ -73,7 +73,7 @@ A Section is a layer on top of a stream that transforms the underlying
 data.  This allows BinData to process a stream that has multiple
 encodings, e.g. some data in the stream is compressed or encrypted.
 
-There are several common transforms provided in +bindata/transform+.
+There are several common transforms provided in <tt>bindata/transform</tt>.
 
 Here is an example of using the builtin zlib transform.
 ```ruby
