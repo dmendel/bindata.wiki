@@ -60,4 +60,4 @@ data. Support for dependent and variable length fields is built in.
 
 BinData is released under the same license as Ruby.
 
-Copyright &copy; 2007 - 2023 [Dion Mendel](mailto:bindata@dm9.info)
+Copyright &copy; 2007 - 2023 [Dion Mendel](mailto:bindata@dmau.org)
