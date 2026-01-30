@@ -24,8 +24,12 @@ BinData types are named based on their full class name.
 class Mod1::Mod2::Foo < BinData::Record
 end
 
-# named mod3_mod4_bar
-class Mod3::Mod4::Bar < BinData::Record
+module Mod3
+  module Mod4
+    # named mod3_mod4_bar
+    class Bar < BinData::Record
+    end
+  end
 end
 ```
 
