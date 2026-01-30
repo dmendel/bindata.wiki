@@ -38,19 +38,17 @@ shortend names by walking the Ruby module hierarchy towards the root.
 
 ```ruby
 class Mod1::Mod2::MyClass < BinData::Record
-  foo :a
-  mod2_foo :b
-  mod1_mod2_foo :c
+  foo :a            # All these variants
+  mod2_foo :b       # refer to
+  mod1_mod2_foo :c  # Mod1::Mod2::Foo
 end
 ```
-
-All these variants refer to the same `Mod1::Mod2::Foo` class.
 
 BinData declarations can use declarations from different modules
 
 ```ruby
-class Mod1::Mod2::MyRecord < BinData::Record
-  foo :a
+class Mod1::MyRecord < BinData::Record
+  mod2_foo :a
   mod3_mod4_bar :b
   mod3_mod4_bar :c
   mod3_mod4_bar :d
@@ -60,7 +58,7 @@ end
 BinData provides the `search_namespace` keyword to help DRY up the verbosity.
 ```ruby
 class Mod1::MyRecord < BinData::Record
-  search_namespace "Mod3::Mod4"
+  search_namespace "Mod2", "Mod3::Mod4"
   foo :a
   bar :b
   bar :c
