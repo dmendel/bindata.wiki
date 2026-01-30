@@ -17,42 +17,55 @@
 Namespaces are a common solution to the problem of too many names.  Here is
 how BinData addresses the problem.
 
-BinData types are named based on their class name.  Any module hierarchy is
-ignored, which results in a flat namespace.  Any desired namespace
-hierarchy must be explicitly encoded into the classname by the user.
+BinData types are named based on their full class name.
 
 ```ruby
-class Ns1Foo < BinData::Record
+# named mod1_mod2_foo
+class Mod1::Mod2::Foo < BinData::Record
 end
 
-class Ns1Bar < BinData::Record
-end
-
-class Ns2Foo < BinData::Record
+# named mod3_mod4_bar
+class Mod3::Mod4::Bar < BinData::Record
 end
 ```
 
-The obvious downside to this is a verbose class declaration.
+The obvious downside to this is a verbose class declaration.  BinData allows
+shortend names by walking the Ruby module hierarchy towards the root.
+
 ```ruby
-class MyClass < BinData::Record
-  ns2_foo :a
-  ns1_bar :b
-  ns2_foo :c
+class Mod1::Mod2::MyClass < BinData::Record
+  foo :a
+  mod2_bar :b
+  mod1_mod2_foo :c
 end
 ```
 
-BinData provides the `search_prefix` keyword to help DRY up the verbosity.
+All these variants refer to the same `Mod1::Mod2::Foo` class.
+
+BinData declarations can use declarations from different modules
+
 ```ruby
-class MyClass < BinData::Record
-  search_prefix ns2, ns1
-  foo :a   # searches for ns2_foo then ns1_foo => resolves to ns2_foo
-  bar :b   # searches for ns2_bar then ns1_bar => resolves to ns1_bar
-  foo :c
+class Mod1::Mod2::MyRecord < BinData::Record
+  foo :a
+  mod3_mod4_bar :b
+  mod3_mod4_bar :c
+  mod3_mod4_bar :d
+end  
+```
+
+BinData provides the `search_namespace` keyword to help DRY up the verbosity.
+```ruby
+class Mod1::MyRecord < BinData::Record
+  search_namespace "Mod3::Mod4"
+  foo :a
+  bar :b
+  bar :c
+  bar :d
 end
 ```
 
-`search_prefix` provides a similar function to the [`endian`](Records#specifying-default-endian) keyword.  Whereas
-[`endian`](Records#specifying-default-endian) allows the suffix of a type to be omitted, `search_prefix` allows
+`search_namespace` provides a similar function to the [`endian`](Records#specifying-default-endian) keyword.  Whereas
+[`endian`](Records#specifying-default-endian) allows the suffix of a type to be omitted, `search_namespace` allows
 omission of the prefix.
 
 ## Debugging
