@@ -50,18 +50,19 @@ BinData declarations can use declarations from different modules
 class Mod1::MyRecord < BinData::Record
   mod2_foo :a
   mod3_mod4_bar :b
-  mod3_mod4_bar :c
+  mod2_foo :c
   mod3_mod4_bar :d
 end  
 ```
 
 BinData provides the `search_namespace` keyword to help DRY up the verbosity.
+
 ```ruby
 class Mod1::MyRecord < BinData::Record
   search_namespace "Mod2", "Mod3::Mod4"
   foo :a
   bar :b
-  bar :c
+  foo :c
   bar :d
 end
 ```
