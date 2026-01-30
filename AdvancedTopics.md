@@ -39,7 +39,7 @@ shortend names by walking the Ruby module hierarchy towards the root.
 ```ruby
 class Mod1::Mod2::MyClass < BinData::Record
   foo :a
-  mod2_bar :b
+  mod2_foo :b
   mod1_mod2_foo :c
 end
 ```
